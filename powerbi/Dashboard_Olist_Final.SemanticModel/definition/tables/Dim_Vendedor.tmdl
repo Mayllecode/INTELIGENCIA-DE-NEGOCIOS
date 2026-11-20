@@ -1,0 +1,50 @@
+table Dim_Vendedor
+	lineageTag: df9d1e88-0a06-46cb-bc33-7c4ae0a18964
+
+	column vendedor_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8684208e-2922-466b-856d-7ceb6cd883b8
+		summarizeBy: none
+		sourceColumn: vendedor_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 5ff78313-65b8-462e-bf0d-12a760070697
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: bc026fbf-69b0-4006-97b1-f93e1e9985f4
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: 19c94bcc-6a4a-45aa-b7f6-a9b626b69adb
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Vendedor = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "OlistDW"),
+				    dbo_Dim_Vendedor = Source{[Schema="dbo",Item="Dim_Vendedor"]}[Data]
+				in
+				    dbo_Dim_Vendedor
+
+	annotation PBI_ResultType = Table
+

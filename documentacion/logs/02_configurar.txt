@@ -1,0 +1,12 @@
+﻿=== PASO 2: configurar 2026-11-06 11:03:10 ===
+Configurado para: localhost | carpeta: C:\Users\USUARIO\Desktop\PROYECTO HERRERA\Olist_Equipo\Olist_Equipo
+Codigo salida: 0
+{
+  "source_dir": "../datos",
+  "output_dir": "salidas",
+  "server": "localhost",
+  "database": "OlistDB",
+  "driver": "ODBC Driver 18 for SQL Server",
+  "prepared_schema": "etl_python",
+  "batch_size": 2000
+}

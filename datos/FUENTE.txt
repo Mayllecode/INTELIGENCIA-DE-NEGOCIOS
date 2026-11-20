@@ -1,0 +1,6 @@
+Brazilian E-Commerce Public Dataset by Olist
+Autor: Olist
+https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+Licencia de los datos: CC BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Los nueve CSV originales se incluyen sin cambios para uso académico no comercial.

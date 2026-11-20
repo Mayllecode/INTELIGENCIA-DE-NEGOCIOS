@@ -1,0 +1,110 @@
+table Dim_Tiempo
+	lineageTag: b00ca3d2-8f89-4570-af11-4228aa02d08a
+	dataCategory: Time
+
+	column tiempo_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e1289db8-ec11-422d-b339-726e79a432a7
+		summarizeBy: none
+		sourceColumn: tiempo_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 886c13d1-755a-4aa6-9218-bcd23a4b56ef
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ef8c3f6-323e-4d95-a2d8-e179a1952c78
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 83d877bc-0d8b-44ff-bc27-caf23a8ac8f1
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d43f992-79cd-4c76-9b85-d0ace45189e4
+		summarizeBy: none
+		sourceColumn: dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b222a9d-85ba-490c-8f44-16d0b2617f0d
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_mes
+		dataType: string
+		lineageTag: 231d38dd-fd0c-4c7e-afbe-e7ac792e5634
+		summarizeBy: none
+		sourceColumn: nombre_mes
+		sortByColumn: mes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Año Mes' = FORMAT(Dim_Tiempo[fecha], "yyyy-MM")
+		dataType: string
+		lineageTag: d7f9f14a-0477-428b-8e83-323a18a7abc7
+		summarizeBy: none
+
+	hierarchy 'anio Jerarquía'
+		lineageTag: a5ce3cc6-970f-4a27-8cfb-21658f5bb51e
+
+		level anio
+			lineageTag: 7e981772-8bc0-4569-9fd3-9aa2a7fbb253
+			column: anio
+
+		level trimestre
+			lineageTag: 03cf9d69-701e-4595-9a57-c6617ad28c5a
+			column: trimestre
+
+		level nombre_mes
+			lineageTag: 22de1843-f17e-4124-b318-bae490d4ca43
+			column: nombre_mes
+
+		level dia
+			lineageTag: 0ce2a58a-446e-4833-bd79-fca2267c7ccc
+			column: dia
+
+	partition Dim_Tiempo = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "OlistDW"),
+				    dbo_Dim_Tiempo = Source{[Schema="dbo",Item="Dim_Tiempo"]}[Data]
+				in
+				    dbo_Dim_Tiempo
+
+	annotation PBI_ResultType = Table
+

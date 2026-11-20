@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 246.39999389648438
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 618.35203103950721,
+            "y": 15.841858337727786
+          },
+          "nodeIndex": "Dim_Cliente",
+          "nodeLineageTag": "364f4724-d91d-43b5-92c2-d706aebf0762",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 380.91042375440452
+          },
+          "nodeIndex": "Dim_Producto",
+          "nodeLineageTag": "3be7cf14-8a98-44d0-a5ed-8c9dea821280",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 581.85679498467789,
+            "y": 526.36580090152188
+          },
+          "nodeIndex": "Dim_Tiempo",
+          "nodeLineageTag": "b00ca3d2-8f89-4570-af11-4228aa02d08a",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 103.60824602690445,
+            "y": -50
+          },
+          "nodeIndex": "Dim_Vendedor",
+          "nodeLineageTag": "df9d1e88-0a06-46cb-bc33-7c4ae0a18964",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 334.18085562948824,
+            "y": 176.18597549159358
+          },
+          "nodeIndex": "Fact_Ventas",
+          "nodeLineageTag": "77795c72-406f-4feb-ba0c-7e749916760b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 852.35203103950721,
+            "y": 360.18290045076094
+          },
+          "nodeIndex": "_Medidas",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

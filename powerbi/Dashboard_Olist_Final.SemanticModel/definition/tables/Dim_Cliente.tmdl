@@ -1,0 +1,56 @@
+table Dim_Cliente
+	lineageTag: 364f4724-d91d-43b5-92c2-d706aebf0762
+
+	column cliente_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a925f8fa-7ac7-4f70-adec-0c7e1d584df0
+		summarizeBy: none
+		sourceColumn: cliente_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: b5fbac9d-ce48-48a7-8476-fc1bf291d12a
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: 13ead6ee-7717-48a3-8094-c6ae9b4674e2
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: 20d898f6-eeca-436d-9d2d-c60347b8ea7f
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estado Brasil' = SWITCH(Dim_Cliente[customer_state], "AC", "Acre, Brasil", "AL", "Alagoas, Brasil", "AP", "Amapá, Brasil", "AM", "Amazonas, Brasil", "BA", "Bahia, Brasil", "CE", "Ceará, Brasil", "DF", "Distrito Federal, Brasil", "ES", "Espírito Santo, Brasil", "GO", "Goiás, Brasil", "MA", "Maranhão, Brasil", "MT", "Mato Grosso, Brasil", "MS", "Mato Grosso do Sul, Brasil", "MG", "Minas Gerais, Brasil", "PA", "Pará, Brasil", "PB", "Paraíba, Brasil", "PR", "Paraná, Brasil", "PE", "Pernambuco, Brasil", "PI", "Piauí, Brasil", "RJ", "Rio de Janeiro, Brasil", "RN", "Rio Grande do Norte, Brasil", "RS", "Rio Grande do Sul, Brasil", "RO", "Rondônia, Brasil", "RR", "Roraima, Brasil", "SC", "Santa Catarina, Brasil", "SP", "São Paulo, Brasil", "SE", "Sergipe, Brasil", "TO", "Tocantins, Brasil", BLANK())
+		dataType: string
+		lineageTag: 4deca9a1-9390-4149-b80f-bc032eae1424
+		dataCategory: Place
+		summarizeBy: none
+
+	partition Dim_Cliente = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "OlistDW"),
+				    dbo_Dim_Cliente = Source{[Schema="dbo",Item="Dim_Cliente"]}[Data]
+				in
+				    dbo_Dim_Cliente
+
+	annotation PBI_ResultType = Table
+

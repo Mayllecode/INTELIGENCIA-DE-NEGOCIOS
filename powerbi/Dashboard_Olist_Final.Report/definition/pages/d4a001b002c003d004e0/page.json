@@ -1,0 +1,300 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d4a001b002c003d004e0",
+  "displayName": "4. Geografía y logística",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "b02cc5014ff619a2f0a2",
+      "target": "b7f69d05daaaa353658d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b02cc5014ff619a2f0a2",
+      "target": "54476e3aed7f736e6237",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b02cc5014ff619a2f0a2",
+      "target": "0218eecca5d307c64d7b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b02cc5014ff619a2f0a2",
+      "target": "d4state0000000000004",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b02cc5014ff619a2f0a2",
+      "target": "d4freight00000000005",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b02cc5014ff619a2f0a2",
+      "target": "d4matrix000000000007",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b02cc5014ff619a2f0a2",
+      "target": "694c3e7714ecc32ebe64",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b02cc5014ff619a2f0a2",
+      "target": "10949da1a97fe6a05c86",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b02cc5014ff619a2f0a2",
+      "target": "ba12882bcb4901739705",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b02cc5014ff619a2f0a2",
+      "target": "fb11d616e227a4136350",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b02cc5014ff619a2f0a2",
+      "target": "f4407556cf4157e3a80b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b02cc5014ff619a2f0a2",
+      "target": "33627e29431475bd0cad",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4state0000000000004",
+      "target": "b7f69d05daaaa353658d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4state0000000000004",
+      "target": "54476e3aed7f736e6237",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4state0000000000004",
+      "target": "0218eecca5d307c64d7b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4state0000000000004",
+      "target": "b02cc5014ff619a2f0a2",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4state0000000000004",
+      "target": "d4freight00000000005",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4state0000000000004",
+      "target": "d4matrix000000000007",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4state0000000000004",
+      "target": "694c3e7714ecc32ebe64",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4state0000000000004",
+      "target": "10949da1a97fe6a05c86",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4state0000000000004",
+      "target": "ba12882bcb4901739705",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4state0000000000004",
+      "target": "fb11d616e227a4136350",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4state0000000000004",
+      "target": "f4407556cf4157e3a80b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4state0000000000004",
+      "target": "33627e29431475bd0cad",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4freight00000000005",
+      "target": "b7f69d05daaaa353658d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4freight00000000005",
+      "target": "54476e3aed7f736e6237",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4freight00000000005",
+      "target": "0218eecca5d307c64d7b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4freight00000000005",
+      "target": "b02cc5014ff619a2f0a2",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4freight00000000005",
+      "target": "d4state0000000000004",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4freight00000000005",
+      "target": "d4matrix000000000007",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4freight00000000005",
+      "target": "694c3e7714ecc32ebe64",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4freight00000000005",
+      "target": "10949da1a97fe6a05c86",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4freight00000000005",
+      "target": "ba12882bcb4901739705",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4freight00000000005",
+      "target": "fb11d616e227a4136350",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4freight00000000005",
+      "target": "f4407556cf4157e3a80b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4freight00000000005",
+      "target": "33627e29431475bd0cad",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4matrix000000000007",
+      "target": "b7f69d05daaaa353658d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4matrix000000000007",
+      "target": "54476e3aed7f736e6237",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4matrix000000000007",
+      "target": "0218eecca5d307c64d7b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4matrix000000000007",
+      "target": "b02cc5014ff619a2f0a2",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4matrix000000000007",
+      "target": "d4state0000000000004",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4matrix000000000007",
+      "target": "d4freight00000000005",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4matrix000000000007",
+      "target": "694c3e7714ecc32ebe64",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4matrix000000000007",
+      "target": "10949da1a97fe6a05c86",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4matrix000000000007",
+      "target": "ba12882bcb4901739705",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4matrix000000000007",
+      "target": "fb11d616e227a4136350",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4matrix000000000007",
+      "target": "f4407556cf4157e3a80b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d4matrix000000000007",
+      "target": "33627e29431475bd0cad",
+      "type": "NoFilter"
+    }
+  ]
+}

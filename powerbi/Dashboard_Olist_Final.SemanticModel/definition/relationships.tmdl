@@ -1,0 +1,24 @@
+relationship 3acac8a0-7759-40ec-b1ba-4cb565a505b9
+	fromColumn: Fact_Ventas.cliente_key
+	toColumn: Dim_Cliente.cliente_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship d1ba956d-5b7d-418d-9729-6497c681a296
+	fromColumn: Fact_Ventas.producto_key
+	toColumn: Dim_Producto.producto_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9aeea1ec-0bf3-4505-aae5-c75542982d86
+	fromColumn: Fact_Ventas.tiempo_key
+	toColumn: Dim_Tiempo.tiempo_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1ce6da91-71a4-4e9a-878c-4b2fda968b72
+	fromColumn: Fact_Ventas.vendedor_key
+	toColumn: Dim_Vendedor.vendedor_key
+
+	annotation PBI_IsFromSource = FS
+

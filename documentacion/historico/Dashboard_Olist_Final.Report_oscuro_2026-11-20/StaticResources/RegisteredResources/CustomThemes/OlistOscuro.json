@@ -1,0 +1,82 @@
+{
+  "name": "Olist Oscuro",
+  "dataColors": [
+    "#F5A623",
+    "#527AC7",
+    "#36C6A0",
+    "#F4CF65",
+    "#F27383",
+    "#8B80D7",
+    "#55B4D8",
+    "#A5B5D2"
+  ],
+  "background": "#070E2A",
+  "foreground": "#F3F6FC",
+  "tableAccent": "#F5A623",
+  "good": "#36C6A0",
+  "neutral": "#F4CF65",
+  "bad": "#F27383",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 30,
+      "color": "#F3F6FC"
+    },
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 20,
+      "color": "#F3F6FC"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 14,
+      "color": "#F3F6FC"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 14,
+      "color": "#F3F6FC"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#111C3C"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F3F6FC"
+              }
+            },
+            "fontFamily": "Segoe UI",
+            "fontSize": 20
+          }
+        ],
+        "visualHeader": [
+          {
+            "foreground": {
+              "solid": {
+                "color": "#BCCAE2"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#111C3C"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+Comprobaciones de la entrega (5 de noviembre de 2026)
+
+- 7 paginas del PBIP, 6 tablas del modelo, 61 medidas y 4 relaciones.
+- 9 CSV sin cambios respecto de los originales; 6 pruebas Python superadas.
+- Configurador probado con otra instancia SQL y una ruta con espacios y &.
+- Paquete DTSX abierto con el runtime SSIS: 7 tareas y sin cifrado de usuario.
+- Creacion de bases y carga CSV a dbo y etl_python comprobadas en bases temporales.
+- Las cinco consultas del DW se verificaron en una prueba separada en bases temporales.
+  Resultado: 112650 items, 98666 pedidos, R$ 13591643.70 y 0 duplicados.
+- No se ejecuto el paquete completo desde Visual Studio ni se abrio el PBIP de la
+  entrega en Power BI Desktop durante esta validacion. La ruta Python/SQL se
+  verifico por etapas. La cache incluida permite intentar la vista inicial.

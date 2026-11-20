@@ -1,0 +1,237 @@
+createOrReplace
+
+	table Medidas
+		lineageTag: 50bdac16-c4d5-4194-8a38-6489817577d0
+
+		measure 'Ventas Netas' = SUM(Fact_Ventas[precio])
+			formatString: "R$" #,0
+			displayFolder: 1 Ventas
+
+		measure 'Flete Total' = SUM(Fact_Ventas[flete])
+			formatString: "R$" #,0
+			displayFolder: 1 Ventas
+
+		measure 'Ventas con Flete' = [Ventas Netas] + [Flete Total]
+			formatString: "R$" #,0
+			displayFolder: 1 Ventas
+
+		measure 'Total Pagado (por pedido)' =
+				SUMX(
+					VALUES(Fact_Ventas[order_id]),
+					CALCULATE(MAX(Fact_Ventas[valor_pago]))
+				)
+			formatString: "R$" #,0
+			displayFolder: 1 Ventas
+
+		measure Pedidos = DISTINCTCOUNT(Fact_Ventas[order_id])
+			formatString: #,0
+			displayFolder: 2 Operación
+
+		measure 'Items Vendidos' = COUNTROWS(Fact_Ventas)
+			formatString: #,0
+			displayFolder: 2 Operación
+
+		measure 'Clientes Activos' = DISTINCTCOUNT(Fact_Ventas[cliente_key])
+			formatString: #,0
+			displayFolder: 2 Operación
+
+		measure 'Vendedores Activos' = DISTINCTCOUNT(Fact_Ventas[vendedor_key])
+			formatString: #,0
+			displayFolder: 2 Operación
+
+		measure 'Productos Vendidos' = DISTINCTCOUNT(Fact_Ventas[producto_key])
+			formatString: #,0
+			displayFolder: 2 Operación
+
+		measure 'Ticket Promedio' = DIVIDE([Ventas Netas], [Pedidos])
+			formatString: "R$" #,0
+			displayFolder: 2 Operación
+
+		measure 'Items por Pedido' = DIVIDE([Items Vendidos], [Pedidos])
+			formatString: 0.00
+			displayFolder: 2 Operación
+
+		measure 'Precio Promedio por Item' = DIVIDE([Ventas Netas], [Items Vendidos])
+			formatString: "R$" #,0
+			displayFolder: 2 Operación
+
+		measure 'Flete % de Ventas' = DIVIDE([Flete Total], [Ventas Netas])
+			formatString: 0.0%
+			displayFolder: 2 Operación
+
+		measure 'Flete Promedio por Pedido' = DIVIDE([Flete Total], [Pedidos])
+			formatString: "R$" #,0
+			displayFolder: 2 Operación
+
+		measure 'Review Promedio' =
+				AVERAGEX(
+					VALUES(Fact_Ventas[order_id]),
+					CALCULATE(MAX(Fact_Ventas[review_score]))
+				)
+			formatString: 0.00
+			displayFolder: 3 Satisfacción
+
+		measure 'Pedidos con Reseña' = CALCULATE([Pedidos], Fact_Ventas[review_score] > 0)
+			formatString: #,0
+			displayFolder: 3 Satisfacción
+
+		measure 'Pedidos Satisfechos (4-5)' = CALCULATE([Pedidos], Fact_Ventas[review_score] IN {4, 5})
+			formatString: #,0
+			displayFolder: 3 Satisfacción
+
+		measure 'Pedidos Insatisfechos (1-2)' = CALCULATE([Pedidos], Fact_Ventas[review_score] IN {1, 2})
+			formatString: #,0
+			displayFolder: 3 Satisfacción
+
+		measure '% Satisfacción' = DIVIDE([Pedidos Satisfechos (4-5)], [Pedidos con Reseña])
+			formatString: 0.0%
+			displayFolder: 3 Satisfacción
+
+		measure '% Insatisfacción' = DIVIDE([Pedidos Insatisfechos (1-2)], [Pedidos con Reseña])
+			formatString: 0.0%
+			displayFolder: 3 Satisfacción
+
+		measure 'Índice de Satisfacción Neta' = ([% Satisfacción] - [% Insatisfacción]) * 100
+			formatString: 0.0
+			displayFolder: 3 Satisfacción
+
+		measure 'Ventas YTD' = TOTALYTD([Ventas Netas], Dim_Tiempo[fecha])
+			formatString: "R$" #,0
+			displayFolder: 4 Tiempo
+
+		measure 'Ventas Mes Anterior' = CALCULATE([Ventas Netas], DATEADD(Dim_Tiempo[fecha], -1, MONTH))
+			formatString: "R$" #,0
+			displayFolder: 4 Tiempo
+
+		measure 'Var % vs Mes Anterior' = DIVIDE([Ventas Netas] - [Ventas Mes Anterior], [Ventas Mes Anterior])
+			formatString: 0.0%
+			displayFolder: 4 Tiempo
+
+		measure 'Ventas Año Anterior' = CALCULATE([Ventas Netas], SAMEPERIODLASTYEAR(Dim_Tiempo[fecha]))
+			formatString: "R$" #,0
+			displayFolder: 4 Tiempo
+
+		measure 'Crecimiento YoY %' = DIVIDE([Ventas Netas] - [Ventas Año Anterior], [Ventas Año Anterior])
+			formatString: 0.0%
+			displayFolder: 4 Tiempo
+
+		measure 'Ventas Acumuladas' =
+				CALCULATE(
+					[Ventas Netas],
+					FILTER(ALLSELECTED(Dim_Tiempo), Dim_Tiempo[fecha] <= MAX(Dim_Tiempo[fecha]))
+				)
+			formatString: "R$" #,0
+			displayFolder: 4 Tiempo
+
+		measure 'Promedio Móvil 3M' =
+				DIVIDE(
+					CALCULATE(
+						[Ventas Netas],
+						DATESINPERIOD(Dim_Tiempo[fecha], MAX(Dim_Tiempo[fecha]), -3, MONTH)
+					),
+					3
+				)
+			formatString: "R$" #,0
+			displayFolder: 4 Tiempo
+
+		measure 'Venta Diaria Promedio' = DIVIDE([Ventas Netas], DISTINCTCOUNT(Dim_Tiempo[fecha]))
+			formatString: "R$" #,0
+			displayFolder: 4 Tiempo
+
+		measure 'Venta del Mejor Mes' = MAXX(ALLSELECTED(Dim_Tiempo[anio], Dim_Tiempo[mes]), [Ventas Netas])
+			formatString: "R$" #,0
+			displayFolder: 4 Tiempo
+
+		measure '% Participación' = DIVIDE([Ventas Netas], CALCULATE([Ventas Netas], ALLSELECTED()))
+			formatString: 0.0%
+			displayFolder: 5 Producto
+
+		measure 'Ranking Categoría' = RANKX(ALLSELECTED(Dim_Producto[categoria_en]), [Ventas Netas], , DESC, DENSE)
+			formatString: #,0
+			displayFolder: 5 Producto
+
+		measure '% Acumulado Pareto' =
+				VAR _actual = [Ventas Netas]
+				VAR _tabla = ALLSELECTED(Dim_Producto[categoria_en])
+				VAR _acum = SUMX(FILTER(_tabla, [Ventas Netas] >= _actual), [Ventas Netas])
+				RETURN DIVIDE(_acum, CALCULATE([Ventas Netas], _tabla))
+			formatString: 0.0%
+			displayFolder: 5 Producto
+
+		measure 'Clase ABC' =
+				SWITCH(
+					TRUE(),
+					[% Acumulado Pareto] <= 0.8, "A",
+					[% Acumulado Pareto] <= 0.95, "B",
+					"C"
+				)
+			displayFolder: 5 Producto
+
+		measure 'Peso Total Enviado (kg)' = SUMX(Fact_Ventas, RELATED(Dim_Producto[peso_g])) / 1000
+			formatString: #,0
+			displayFolder: 5 Producto
+
+		measure 'Flete por Kg' = DIVIDE([Flete Total], [Peso Total Enviado (kg)])
+			formatString: "R$" #,0.00
+			displayFolder: 5 Producto
+
+		measure 'Ventas Mismo Estado' =
+				SUMX(
+					Fact_Ventas,
+					IF(
+						RELATED(Dim_Cliente[customer_state]) = RELATED(Dim_Vendedor[seller_state]),
+						Fact_Ventas[precio],
+						0
+					)
+				)
+			formatString: "R$" #,0
+			displayFolder: 6 Geografía y Vendedores
+
+		measure '% Ventas Mismo Estado' = DIVIDE([Ventas Mismo Estado], [Ventas Netas])
+			formatString: 0.0%
+			displayFolder: 6 Geografía y Vendedores
+
+		measure 'Ranking Vendedor' = RANKX(ALLSELECTED(Dim_Vendedor[seller_id]), [Ventas Netas], , DESC, DENSE)
+			formatString: #,0
+			displayFolder: 6 Geografía y Vendedores
+
+		measure 'Ventas por Vendedor' = DIVIDE([Ventas Netas], [Vendedores Activos])
+			formatString: "R$" #,0
+			displayFolder: 6 Geografía y Vendedores
+
+		measure 'Título Dinámico' = "Ventas Netas · " & SELECTEDVALUE(Dim_Tiempo[anio], "todo el periodo")
+			displayFolder: 7 Presentación
+
+		measure 'Color Variación' =
+				IF(
+					ISBLANK([Crecimiento YoY %]), "#9E9E9E",
+					IF([Crecimiento YoY %] >= 0, "#2E7D32", "#C62828")
+				)
+			displayFolder: 7 Presentación
+
+		measure 'Indicador YoY' =
+				IF(
+					ISBLANK([Crecimiento YoY %]), "—",
+					IF([Crecimiento YoY %] >= 0, "▲ ", "▼ ") & FORMAT(ABS([Crecimiento YoY %]), "0.0%")
+				)
+			displayFolder: 7 Presentación
+
+		column Columna1
+			dataType: string
+			lineageTag: 256db836-f11b-41cd-b175-fd08651affaf
+			summarizeBy: none
+			sourceColumn: Columna1
+
+			annotation SummarizationSetBy = Automatic
+
+		partition Medidas = m
+			mode: import
+			source =
+					let
+					    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+					    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Columna1", type text}})
+					in
+					    #"Changed Type"
+
+		annotation PBI_ResultType = Table
+

@@ -1,0 +1,420 @@
+table _Medidas
+	lineageTag: 50bdac16-c4d5-4194-8a38-6489817577d0
+
+	/// Importe de productos vendido, sin flete; no descuenta devoluciones ni cancelaciones porque esos datos no están disponibles.
+	measure 'Ventas Netas' = SUM(Fact_Ventas[precio])
+		formatString: "R$" #,0
+		displayFolder: 1 Ventas
+		lineageTag: dce9d9f7-9457-4a70-affb-0680b41a3731
+
+	measure 'Flete Total' = SUM(Fact_Ventas[flete])
+		formatString: "R$" #,0
+		displayFolder: 1 Ventas
+		lineageTag: 63c3e402-0d18-4f71-a925-2c04f0ea73d6
+
+	measure 'Ventas con Flete' = [Ventas Netas] + [Flete Total]
+		formatString: "R$" #,0
+		displayFolder: 1 Ventas
+		lineageTag: e797695e-40e1-42e4-9137-ab6c9837a918
+
+	measure 'Total Pagado (por pedido)' =
+			SUMX(
+				VALUES(Fact_Ventas[order_id]),
+				CALCULATE(MAX(Fact_Ventas[valor_pago]))
+			)
+		formatString: "R$" #,0
+		displayFolder: 1 Ventas
+		lineageTag: d61c34f2-d17a-4ef0-ad4b-106f816089bd
+
+	measure Pedidos = DISTINCTCOUNT(Fact_Ventas[order_id])
+		formatString: #,0
+		displayFolder: 2 Operación
+		lineageTag: 4cbbdbb1-a453-4f5d-bf05-9e679fbae5af
+
+	measure 'Items Vendidos' = COUNTROWS(Fact_Ventas)
+		formatString: #,0
+		displayFolder: 2 Operación
+		lineageTag: cc7d920e-ca18-4b59-b703-42968ac429c0
+
+	/// Identificadores de cliente asociados a pedidos; no personas únicas. Falta customer_unique_id.
+	measure 'Clientes Activos' = DISTINCTCOUNT(Fact_Ventas[cliente_key])
+		formatString: #,0
+		isHidden
+		displayFolder: 2 Operación
+		lineageTag: 18d54ca4-efff-4575-baba-eb4555a942b5
+
+	measure 'Vendedores Activos' = DISTINCTCOUNT(Fact_Ventas[vendedor_key])
+		formatString: #,0
+		displayFolder: 2 Operación
+		lineageTag: 38f3c12a-89e3-4d0a-8dbf-89e916d79fa8
+
+	measure 'Productos Vendidos' = DISTINCTCOUNT(Fact_Ventas[producto_key])
+		formatString: #,0
+		displayFolder: 2 Operación
+		lineageTag: f0b60a35-70c9-45a6-86b8-15fef79ad87f
+
+	measure 'Ticket Promedio' = DIVIDE([Ventas Netas], [Pedidos])
+		formatString: "R$" #,0
+		displayFolder: 2 Operación
+		lineageTag: 75f43917-7c45-4e60-9eb6-db785b2cacc2
+
+	measure 'Items por Pedido' = DIVIDE([Items Vendidos], [Pedidos])
+		formatString: 0.00
+		displayFolder: 2 Operación
+		lineageTag: 719de6ce-7daf-449c-8018-f39dd549a000
+
+	measure 'Precio Promedio por Item' = DIVIDE([Ventas Netas], [Items Vendidos])
+		formatString: "R$" #,0
+		displayFolder: 2 Operación
+		lineageTag: 196ec238-690d-46a5-bbe2-41a6de3bc5a7
+
+	measure 'Flete % de Ventas' = DIVIDE([Flete Total], [Ventas Netas])
+		formatString: 0.0%
+		displayFolder: 2 Operación
+		lineageTag: c422365e-5338-403e-ace6-911760a8a31c
+
+	measure 'Flete Promedio por Pedido' = DIVIDE([Flete Total], [Pedidos])
+		formatString: "R$" #,0
+		displayFolder: 2 Operación
+		lineageTag: 767a7848-e1d1-4e5e-9d36-9be86f2d481a
+
+	measure 'Review Promedio' =
+			AVERAGEX(
+				VALUES(Fact_Ventas[order_id]),
+				CALCULATE(MAX(Fact_Ventas[review_score]))
+			)
+		formatString: 0.00
+		displayFolder: 3 Satisfacción
+		lineageTag: b6c84843-caca-4c67-a450-d318c424cb6b
+
+	measure 'Pedidos con Reseña' = CALCULATE([Pedidos], Fact_Ventas[review_score] > 0)
+		formatString: #,0
+		displayFolder: 3 Satisfacción
+		lineageTag: d4b82d35-05d8-4117-9d45-e98f86f00e83
+
+	measure 'Pedidos Satisfechos (4-5)' = CALCULATE([Pedidos], Fact_Ventas[review_score] IN {4, 5})
+		formatString: #,0
+		displayFolder: 3 Satisfacción
+		lineageTag: 6bacb657-ed33-404e-880b-4130a2d75a24
+
+	measure 'Pedidos Insatisfechos (1-2)' = CALCULATE([Pedidos], Fact_Ventas[review_score] IN {1, 2})
+		formatString: #,0
+		displayFolder: 3 Satisfacción
+		lineageTag: f5f8b4a5-05a7-4fd2-838f-3e1ef88f1ff8
+
+	measure '% Satisfacción' = DIVIDE([Pedidos Satisfechos (4-5)], [Pedidos con Reseña])
+		formatString: 0.0%
+		displayFolder: 3 Satisfacción
+		lineageTag: 6d5594da-f658-4902-84f4-12a465a8d327
+
+	measure '% Insatisfacción' = DIVIDE([Pedidos Insatisfechos (1-2)], [Pedidos con Reseña])
+		formatString: 0.0%
+		displayFolder: 3 Satisfacción
+		lineageTag: 5fc1993e-b89d-45a4-b3d6-1acacf916ec6
+
+	measure 'Índice de Satisfacción Neta' = ([% Satisfacción] - [% Insatisfacción]) * 100
+		formatString: 0.0
+		displayFolder: 3 Satisfacción
+		lineageTag: b90322f5-2d3c-4c76-8e3e-fec6e1ab5ee3
+
+	measure 'Ventas YTD' = TOTALYTD([Ventas Netas], Dim_Tiempo[fecha])
+		formatString: "R$" #,0
+		displayFolder: 4 Tiempo
+		lineageTag: b5c70f0a-7921-438f-b193-6b6a3e26ad49
+
+	measure 'Ventas Mes Anterior' = CALCULATE([Ventas Netas], DATEADD(Dim_Tiempo[fecha], -1, MONTH))
+		formatString: "R$" #,0
+		displayFolder: 4 Tiempo
+		lineageTag: 1ff10a36-05d6-4a66-9e83-2f2da9b93ec1
+
+	measure 'Var % vs Mes Anterior' =
+			VAR _actual = [Ventas Netas]
+			VAR _previa = [Ventas Mes Anterior]
+			VAR _fin = EOMONTH(MAX(Dim_Tiempo[fecha]), 0)
+			RETURN IF(HASONEVALUE(Dim_Tiempo[anio]) && HASONEVALUE(Dim_Tiempo[mes]) && _fin >= DATE(2017, 2, 28) && _fin <= DATE(2018, 8, 31) && NOT ISBLANK(_actual), DIVIDE(_actual - _previa, _previa))
+		formatString: 0.0%
+		displayFolder: 4 Tiempo
+		lineageTag: e1525490-21e3-4830-893e-a586884b7fb7
+
+	measure 'Ventas Año Anterior' = CALCULATE([Ventas Netas], SAMEPERIODLASTYEAR(Dim_Tiempo[fecha]))
+		formatString: "R$" #,0
+		displayFolder: 4 Tiempo
+		lineageTag: 61d9e13c-b0c5-41c9-9907-293d96edba57
+
+	measure 'Crecimiento YoY %' =
+			VAR _fechas = FILTER(VALUES(Dim_Tiempo[fecha]), Dim_Tiempo[fecha] >= DATE(2018, 1, 1) && Dim_Tiempo[fecha] <= DATE(2018, 8, 31))
+			VAR _previas = SELECTCOLUMNS(_fechas, "FechaPrevia", EDATE(Dim_Tiempo[fecha], -12))
+			VAR _actual = CALCULATE([Ventas Netas], KEEPFILTERS(_fechas))
+			VAR _anterior = CALCULATE([Ventas Netas], REMOVEFILTERS(Dim_Tiempo), TREATAS(_previas, Dim_Tiempo[fecha]))
+			RETURN IF(HASONEVALUE(Dim_Tiempo[anio]) && SELECTEDVALUE(Dim_Tiempo[anio]) = 2018 && NOT ISBLANK(_actual), DIVIDE(_actual - _anterior, _anterior))
+		formatString: 0.0%
+		displayFolder: 4 Tiempo
+		lineageTag: 0a72059b-99c3-47e0-860b-e572a9d8335f
+
+	measure 'Ventas Acumuladas' =
+			CALCULATE(
+				[Ventas Netas],
+				FILTER(ALLSELECTED(Dim_Tiempo), Dim_Tiempo[fecha] <= MAX(Dim_Tiempo[fecha]))
+			)
+		formatString: "R$" #,0
+		displayFolder: 4 Tiempo
+		lineageTag: 8252edf7-0086-490d-9e47-63ec8f47d24e
+
+	measure 'Promedio Móvil 3M' =
+			VAR _fin = EOMONTH(MAX(Dim_Tiempo[fecha]), 0)
+			VAR _inicio = EOMONTH(_fin, -3) + 1
+			VAR _primeraFecha = CALCULATE(MIN(Dim_Tiempo[fecha]), REMOVEFILTERS(Dim_Tiempo))
+			VAR _ultimaFecha = CALCULATE(MAX(Dim_Tiempo[fecha]), REMOVEFILTERS(Dim_Tiempo))
+			VAR _ventas = CALCULATE([Ventas Netas], FILTER(ALL(Dim_Tiempo), Dim_Tiempo[fecha] >= _inicio && Dim_Tiempo[fecha] <= _fin))
+			RETURN IF(HASONEVALUE(Dim_Tiempo[anio]) && HASONEVALUE(Dim_Tiempo[mes]) && _inicio >= MAX(_primeraFecha, DATE(2017, 1, 1)) && _fin <= MIN(_ultimaFecha, DATE(2018, 8, 31)) && NOT ISBLANK([Ventas Netas]), DIVIDE(_ventas, 3))
+		formatString: "R$" #,0
+		displayFolder: 4 Tiempo
+		lineageTag: db9a35d5-ffd8-483b-9dc6-e22ce36c5292
+
+	measure 'Venta Diaria Promedio' = DIVIDE([Ventas Netas], DISTINCTCOUNT(Dim_Tiempo[fecha]))
+		formatString: "R$" #,0
+		displayFolder: 4 Tiempo
+		lineageTag: 39757e3f-aecb-456e-99f0-250a162cb182
+
+	measure 'Venta del Mejor Mes' = MAXX(ALLSELECTED(Dim_Tiempo[anio], Dim_Tiempo[mes]), [Ventas Netas])
+		formatString: "R$" #,0
+		displayFolder: 4 Tiempo
+		lineageTag: 7dc00bb0-7ada-4ada-9f65-9ef8372b2eaf
+
+	measure '% Participación' = DIVIDE([Ventas Netas], CALCULATE([Ventas Netas], ALLSELECTED()))
+		formatString: 0.0%
+		displayFolder: 5 Producto
+		lineageTag: 9f9d2214-0376-4f3f-832f-9e56582fb69d
+
+	measure 'Ranking Categoría' = RANKX(ALLSELECTED(Dim_Producto[categoria_en]), [Ventas Netas], , DESC, DENSE)
+		formatString: #,0
+		displayFolder: 5 Producto
+		lineageTag: b4bdafe9-1dbe-4adf-8815-1824d78e267a
+
+	measure '% Acumulado Pareto' =
+			VAR _actual = [Ventas Netas]
+			VAR _tabla = ALLSELECTED(Dim_Producto[categoria_en])
+			VAR _acum = SUMX(FILTER(_tabla, [Ventas Netas] >= _actual), [Ventas Netas])
+			RETURN DIVIDE(_acum, CALCULATE([Ventas Netas], _tabla))
+		formatString: 0.0%
+		displayFolder: 5 Producto
+		lineageTag: a9fe864f-fce9-4a6e-ac18-9bc0678f7a29
+
+	measure 'Clase ABC' =
+			VAR _acumulado = [% Acumulado Pareto]
+			RETURN IF(ISINSCOPE(Dim_Producto[categoria_en]) && NOT ISBLANK([Ventas Netas]), SWITCH(TRUE(), _acumulado <= 0.8, "A", _acumulado <= 0.95, "B", "C"))
+		displayFolder: 5 Producto
+		lineageTag: 72906a9c-523d-48af-bc9c-b093da7c60a0
+
+	measure 'Peso Total Enviado (kg)' = SUMX(Fact_Ventas, RELATED(Dim_Producto[peso_g])) / 1000
+		formatString: #,0
+		displayFolder: 5 Producto
+		lineageTag: 30fcb0dc-0f8e-4412-878f-c56dc2e8a002
+
+	measure 'Flete por Kg' = DIVIDE([Flete Total], [Peso Total Enviado (kg)])
+		formatString: "R$" #,0.00
+		displayFolder: 5 Producto
+		lineageTag: 92e4829c-154b-4202-a744-eb71a882d603
+
+	measure 'Ventas Mismo Estado' =
+			SUMX(
+				Fact_Ventas,
+				IF(
+					RELATED(Dim_Cliente[customer_state]) = RELATED(Dim_Vendedor[seller_state]),
+					Fact_Ventas[precio],
+					0
+				)
+			)
+		formatString: "R$" #,0
+		displayFolder: 6 Geografía y Vendedores
+		lineageTag: 56ac231e-34cd-4762-982e-738e33143322
+
+	measure '% Ventas Mismo Estado' = DIVIDE([Ventas Mismo Estado], [Ventas Netas])
+		formatString: 0.0%
+		displayFolder: 6 Geografía y Vendedores
+		lineageTag: d6db4cb0-2221-4b8c-b4ec-2912e32cb599
+
+	measure 'Ranking Vendedor' = RANKX(ALLSELECTED(Dim_Vendedor[seller_id]), [Ventas Netas], , DESC, DENSE)
+		formatString: #,0
+		displayFolder: 6 Geografía y Vendedores
+		lineageTag: 135b8656-7bff-4ed4-b60a-53dcf3872c15
+
+	measure 'Ventas por Vendedor' = DIVIDE([Ventas Netas], [Vendedores Activos])
+		formatString: "R$" #,0
+		displayFolder: 6 Geografía y Vendedores
+		lineageTag: 9e84b4e1-0dfa-4ae3-8b19-bb0910445939
+
+	measure 'Título Dinámico' = "Ventas Netas · " & SELECTEDVALUE(Dim_Tiempo[anio], "todo el periodo")
+		displayFolder: 7 Presentación
+		lineageTag: 76ba6b87-53da-42af-9666-2ce86cbbe8be
+
+	measure 'Color Variación' =
+			IF(
+				ISBLANK([Crecimiento YoY %]), "#9E9E9E",
+				IF([Crecimiento YoY %] >= 0, "#2E7D32", "#C62828")
+			)
+		displayFolder: 7 Presentación
+		lineageTag: b6654da5-07d1-463d-a986-6525ce392d89
+
+	measure 'Indicador YoY' =
+			IF(
+				ISBLANK([Crecimiento YoY %]), "—",
+				IF([Crecimiento YoY %] >= 0, "▲ ", "▼ ") & FORMAT(ABS([Crecimiento YoY %]), "0.0%")
+			)
+		displayFolder: 7 Presentación
+		lineageTag: c55d3bb3-193a-4ed5-937f-5e853877e39b
+
+	measure '% Ventas Top 10 Vendedores' =
+			VAR _top10 = TOPN(10, ALLSELECTED(Dim_Vendedor[seller_id]), [Ventas Netas], DESC)
+			RETURN DIVIDE(CALCULATE([Ventas Netas], _top10), CALCULATE([Ventas Netas], ALLSELECTED(Dim_Vendedor)))
+		formatString: 0.0%
+		displayFolder: 8 Vendedores
+		lineageTag: fbba7d0a-744e-425a-84b6-d5774bef18ba
+
+	measure 'Review Promedio General' = CALCULATE([Review Promedio], ALLSELECTED(Dim_Vendedor))
+		formatString: 0.00
+		displayFolder: 8 Vendedores
+		lineageTag: cb6fac3a-aeb4-4f3c-9844-41dcd129bddb
+
+	measure 'Hallazgo Crecimiento' =
+			VAR _v17 = CALCULATE([Ventas Netas], FILTER(ALL(Dim_Tiempo), Dim_Tiempo[anio] = 2017 && Dim_Tiempo[mes] <= 8))
+			VAR _v18 = CALCULATE([Ventas Netas], FILTER(ALL(Dim_Tiempo), Dim_Tiempo[anio] = 2018 && Dim_Tiempo[mes] <= 8))
+			RETURN IF(ISBLANK(_v17) || ISBLANK(_v18) || _v17 = 0, "Sin base suficiente para comparar enero–agosto de 2017 y 2018.", "Referencia enero–agosto: ventas de 2018 " & FORMAT(DIVIDE(_v18 - _v17, _v17), "+0%;-0%") & " frente a 2017. Ignora año/trimestre; conserva los demás filtros.")
+		displayFolder: 9 Hallazgos
+		lineageTag: f921d0a4-2d09-47d9-a8ac-3d85da2d3a2f
+
+	measure 'Hallazgo Geografía' =
+			VAR _nacional = CALCULATE([Ventas Netas], REMOVEFILTERS(Dim_Cliente))
+			VAR _sp = CALCULATE([Ventas Netas], REMOVEFILTERS(Dim_Cliente), Dim_Cliente[customer_state] = "SP")
+			RETURN IF(ISBLANK(_nacional), "Sin ventas para la referencia nacional.", "Referencia nacional: SP concentra " & FORMAT(DIVIDE(_sp, _nacional), "0%") & " de las ventas. Ignora filtros de cliente/estado; conserva los demás filtros.")
+		displayFolder: 9 Hallazgos
+		lineageTag: 44909abc-2180-4c30-9bf9-4b6412c503d5
+
+	measure 'Hallazgo Satisfacción' = IF(COALESCE([Pedidos con Reseña], 0) = 0, "Sin pedidos con reseña en la selección.", FORMAT([% Satisfacción], "0%") & " de los pedidos con reseña recibe 4–5 estrellas y " & FORMAT([% Insatisfacción], "0%") & " recibe 1–2. Cobertura de reseñas: " & FORMAT(DIVIDE([Pedidos con Reseña], [Pedidos]), "0.0%") & ".")
+		displayFolder: 9 Hallazgos
+		lineageTag: b222bcb3-ed71-4cb5-9800-c402d4f823f7
+
+	measure 'Hallazgo Pareto' =
+			VAR _categorias = FILTER(ALLSELECTED(Dim_Producto[categoria_en]), [Ventas Netas] > 0)
+			VAR _a = FILTER(_categorias, [% Acumulado Pareto] <= 0.8)
+			VAR _n = COALESCE(COUNTROWS(_categorias), 0)
+			VAR _na = COALESCE(COUNTROWS(_a), 0)
+			VAR _pct = DIVIDE(SUMX(_a, [Ventas Netas]), SUMX(_categorias, [Ventas Netas]))
+			RETURN SWITCH(TRUE(), _n = 0, "Sin ventas para clasificar categorías.", _na = 0, "Ninguna de las " & _n & " categorías queda en A con el umbral acumulado ≤80%. La categoría líder ya supera ese umbral.", _na & " de " & _n & " categorías (A) aportan " & FORMAT(_pct, "0.0%") & " de las ventas seleccionadas.")
+		displayFolder: 9 Hallazgos
+		lineageTag: 2ea168eb-4e96-49f3-b26a-235b38767945
+
+	measure 'Recomendación Geografía' =
+			VAR _nacional = CALCULATE([Ventas Netas], REMOVEFILTERS(Dim_Cliente))
+			VAR _sp = CALCULATE([Ventas Netas], REMOVEFILTERS(Dim_Cliente), Dim_Cliente[customer_state] = "SP")
+			RETURN IF(ISBLANK(_nacional), "Sin base nacional para recomendar mercados.", "Evaluar diversificación regional: SP aporta " & FORMAT(DIVIDE(_sp, _nacional), "0%") & " de la referencia nacional. Probar campañas en otros estados y medir el resultado. Esta referencia ignora filtros de cliente/estado.")
+		displayFolder: 9 Hallazgos
+		lineageTag: 75f6158e-e70f-4c9a-a995-4a1b3a644079
+
+	measure 'Recomendación Satisfacción' =
+			VAR _tabla = FILTER(ALLSELECTED(Dim_Producto[categoria_en]), [Pedidos] >= 200 && NOT ISBLANK(Dim_Producto[categoria_en]) && NOT ISBLANK([% Satisfacción]))
+			VAR _peor = TOPN(1, _tabla, [% Satisfacción], ASC, Dim_Producto[categoria_en], ASC)
+			VAR _cat = MAXX(_peor, Dim_Producto[categoria_en])
+			VAR _sat = MAXX(_peor, [% Satisfacción])
+			RETURN IF(COUNTROWS(_peor) = 0, "No hay categorías con al menos 200 pedidos y reseñas suficientes en esta selección. Ampliar el periodo antes de priorizar.", "Revisar reseñas y servicio en " & _cat & ": satisfacción " & FORMAT(_sat, "0%") & " con ≥200 pedidos. Investigar causas y medir la mejora; el gráfico no prueba causalidad.")
+		displayFolder: 9 Hallazgos
+		lineageTag: 98f4d414-3dea-4572-93d9-788ba78ac3b9
+
+	measure 'Recomendación Categorías' =
+			VAR _categorias = FILTER(ALLSELECTED(Dim_Producto[categoria_en]), [Ventas Netas] > 0)
+			VAR _a = FILTER(_categorias, [% Acumulado Pareto] <= 0.8)
+			VAR _na = COALESCE(COUNTROWS(_a), 0)
+			VAR _pct = DIVIDE(SUMX(_a, [Ventas Netas]), SUMX(_categorias, [Ventas Netas]))
+			RETURN SWITCH(TRUE(), COALESCE(COUNTROWS(_categorias), 0) = 0, "Sin ventas para priorizar categorías.", _na = 0, "La selección no produce categorías A con el umbral acumulado ≤80%. Revisar la concentración de la categoría líder y ampliar la selección.", "Evaluar disponibilidad en las " & _na & " categorías A: aportan " & FORMAT(_pct, "0.0%") & " de las ventas. Contrastar con datos de stock antes de planificar reposición; el modelo no contiene inventario.")
+		displayFolder: 9 Hallazgos
+		lineageTag: 2b55dfc8-657d-4149-9a54-65c8b0ddb63e
+
+	measure 'Clientes asociados a pedidos' = DISTINCTCOUNT(Fact_Ventas[cliente_key])
+		formatString: #,0
+		displayFolder: 2 Operación
+		lineageTag: 22619878-476b-4593-a9cd-24e5516241fd
+
+	measure 'Pedidos sin Reseña' = [Pedidos] - [Pedidos con Reseña]
+		formatString: #,0
+		displayFolder: 3 Satisfacción
+		lineageTag: 545b6180-d1c2-4f07-8c21-010efc09f3a8
+
+	measure '% Cobertura Reseñas' = DIVIDE([Pedidos con Reseña], [Pedidos])
+		formatString: 0.0%
+		displayFolder: 3 Satisfacción
+		lineageTag: 4b474a84-3822-4a1e-887c-a45e703ded5f
+
+	measure 'Contexto del informe' =
+			VAR _anio = IF(ISFILTERED(Dim_Tiempo[anio]), CONCATENATEX(VALUES(Dim_Tiempo[anio]), FORMAT(Dim_Tiempo[anio], "0"), ", ", Dim_Tiempo[anio], ASC), "Todos los años")
+			VAR _trimestre = IF(ISFILTERED(Dim_Tiempo[trimestre]), IF(HASONEVALUE(Dim_Tiempo[trimestre]), "T" & SELECTEDVALUE(Dim_Tiempo[trimestre]), "Varios trimestres"), "Todos los trimestres")
+			VAR _mes = IF(ISFILTERED(Dim_Tiempo[nombre_mes]), SELECTEDVALUE(Dim_Tiempo[nombre_mes], "Varios meses"), "Todos los meses")
+			VAR _estado = IF(ISFILTERED(Dim_Cliente[customer_state]), SELECTEDVALUE(Dim_Cliente[customer_state], "Varios estados"), "Todo Brasil")
+			VAR _categoria = IF(ISFILTERED(Dim_Producto[categoria_en]), SELECTEDVALUE(Dim_Producto[categoria_en], "Varias categorías"), "Todas las categorías")
+			RETURN COALESCE(_anio, "Sin años disponibles") & " · " & _trimestre & " · " & _mes & " · " & _estado & " · " & _categoria
+		displayFolder: 10 Presentación
+		lineageTag: af4fd1ab-049a-526c-8998-d9931bf74282
+
+	measure 'Hallazgo Crecimiento Presentación' = SUBSTITUTE([Hallazgo Crecimiento], "Ignora año/trimestre; conserva los demás filtros.", "Referencia histórica: ignora año, trimestre y mes.")
+		displayFolder: 10 Presentación
+		lineageTag: 6be9a31e-e967-5453-9ddc-c70a8d6cb06c
+
+	measure 'Cifra Hallazgo 1' =
+			VAR _texto = [Hallazgo Crecimiento Presentación]
+			VAR _pos = SEARCH("2018 ", _texto, 1, 0)
+			VAR _inicio = _pos + 5
+			VAR _fin = SEARCH(" frente", _texto, _inicio, 0)
+			RETURN IF(_pos > 0 && _fin > _inicio, MID(_texto, _inicio, _fin - _inicio), "—")
+		displayFolder: 10 Presentación
+		lineageTag: 68c2c5b9-cd8d-5f18-baeb-4463d3c413bf
+
+	measure 'Cifra Hallazgo 2' =
+			VAR _texto = [Hallazgo Geografía]
+			VAR _pos = SEARCH("concentra ", _texto, 1, 0)
+			VAR _inicio = _pos + 10
+			VAR _fin = SEARCH(" de las", _texto, _inicio, 0)
+			RETURN IF(_pos > 0 && _fin > _inicio, MID(_texto, _inicio, _fin - _inicio), "—")
+		displayFolder: 10 Presentación
+		lineageTag: d11c9c35-b225-5351-a3bc-a31d073dd7f1
+
+	measure 'Cifra Hallazgo 3' =
+			VAR _texto = [Hallazgo Satisfacción]
+			VAR _pos = 1
+			VAR _inicio = _pos + 0
+			VAR _fin = SEARCH(" de los", _texto, _inicio, 0)
+			RETURN IF(_pos > 0 && _fin > _inicio, MID(_texto, _inicio, _fin - _inicio), "—")
+		displayFolder: 10 Presentación
+		lineageTag: 38dd58c9-2f11-5748-9b0c-f576e07fbbb3
+
+	measure 'Cifra Hallazgo 4' =
+			VAR _texto = [Hallazgo Pareto]
+			VAR _pos = SEARCH("aportan ", _texto, 1, 0)
+			VAR _inicio = _pos + 8
+			VAR _fin = SEARCH(" de las", _texto, _inicio, 0)
+			RETURN IF(_pos > 0 && _fin > _inicio, MID(_texto, _inicio, _fin - _inicio), "—")
+		displayFolder: 10 Presentación
+		lineageTag: f61ad23a-5cd9-5c4f-82cc-837b6b2162f6
+
+	column Columna1
+		dataType: string
+		isHidden
+		lineageTag: 256db836-f11b-41cd-b175-fd08651affaf
+		summarizeBy: none
+		sourceColumn: Columna1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Columna1", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

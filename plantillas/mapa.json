@@ -1,0 +1,11 @@
+{
+  "visual_studio/ETL_OlistBI/ETL_OlistBI/ETL_OlistBI.dtproj": "00-ETL_OlistBI.dtproj",
+  "visual_studio/OlistTabular/OlistTabular/Model.bim": "01-Model.bim",
+  "visual_studio/OlistCubo/OlistCubo/LocalhostSQLDEV.ds": "02-LocalhostSQLDEV.ds",
+  "visual_studio/ETL_OlistBI/ETL_OlistBI/ETL_OlistBI.dtsx.dtsx": "03-ETL_OlistBI.dtsx.dtsx",
+  "powerbi/Dashboard_Olist_Final.SemanticModel/definition/tables/Dim_Cliente.tmdl": "04-Dim_Cliente.tmdl",
+  "powerbi/Dashboard_Olist_Final.SemanticModel/definition/tables/Dim_Producto.tmdl": "05-Dim_Producto.tmdl",
+  "powerbi/Dashboard_Olist_Final.SemanticModel/definition/tables/Dim_Tiempo.tmdl": "06-Dim_Tiempo.tmdl",
+  "powerbi/Dashboard_Olist_Final.SemanticModel/definition/tables/Dim_Vendedor.tmdl": "07-Dim_Vendedor.tmdl",
+  "powerbi/Dashboard_Olist_Final.SemanticModel/definition/tables/Fact_Ventas.tmdl": "08-Fact_Ventas.tmdl"
+}

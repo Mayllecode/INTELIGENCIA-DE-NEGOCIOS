@@ -1,0 +1,19 @@
+2026-11-06 12:35:03,300 INFO Validando olist_customers_dataset
+2026-11-06 12:35:04,676 INFO Validando olist_sellers_dataset
+2026-11-06 12:35:04,751 INFO Validando olist_products_dataset
+2026-11-06 12:35:05,403 INFO Validando product_category_name_translation
+2026-11-06 12:35:05,454 INFO Validando olist_orders_dataset
+2026-11-06 12:35:07,651 INFO Validando olist_order_items_dataset
+2026-11-06 12:35:09,905 INFO Validando olist_order_payments_dataset
+2026-11-06 12:35:11,365 INFO Validando olist_order_reviews_dataset
+2026-11-06 12:35:13,307 INFO Validando olist_geolocation_dataset
+2026-11-06 12:35:24,000 INFO Cargando etl_python.olist_customers_dataset
+2026-11-06 12:35:27,917 INFO Cargando etl_python.olist_sellers_dataset
+2026-11-06 12:35:28,281 INFO Cargando etl_python.olist_products_dataset
+2026-11-06 12:35:29,864 INFO Cargando etl_python.product_category_name_translation
+2026-11-06 12:35:30,134 INFO Cargando etl_python.olist_orders_dataset
+2026-11-06 12:35:34,502 INFO Cargando etl_python.olist_order_items_dataset
+2026-11-06 12:35:39,678 INFO Cargando etl_python.olist_order_payments_dataset
+2026-11-06 12:35:43,807 INFO Cargando etl_python.olist_order_reviews_dataset
+2026-11-06 12:35:48,043 INFO Cargando etl_python.olist_geolocation_dataset
+2026-11-06 12:36:24,032 INFO Resultado: loaded; auditoría: C:\Users\USUARIO\Desktop\PROYECTO HERRERA\Olist_Equipo\Olist_Equipo\etl_python\salidas\20261106-123503-fd2591

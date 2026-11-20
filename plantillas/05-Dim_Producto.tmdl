@@ -1,0 +1,89 @@
+table Dim_Producto
+	lineageTag: 3be7cf14-8a98-44d0-a5ed-8c9dea821280
+
+	column producto_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b8fb64a7-d08e-4c62-9b86-d516ed73b2dd
+		summarizeBy: none
+		sourceColumn: producto_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: c39fd7f4-2ba1-43f5-ab87-09c9a72757c4
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		isHidden
+		lineageTag: a138c1e0-012e-413f-bc1f-3807279de4f9
+		summarizeBy: none
+		sourceColumn: categoria
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria_en
+		dataType: string
+		lineageTag: 25aa54c8-34b5-439c-9beb-ad34a9498ee6
+		summarizeBy: none
+		sourceColumn: categoria_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column peso_g
+		dataType: int64
+		formatString: 0
+		lineageTag: fa48092d-2e39-42c8-802e-ba8eae22e490
+		summarizeBy: none
+		sourceColumn: peso_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column largo_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: a0ad00b6-6d53-4c88-9572-2176bf94513f
+		summarizeBy: none
+		sourceColumn: largo_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column alto_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 62ba86ae-6889-4f9b-9b88-241b4d73878c
+		summarizeBy: none
+		sourceColumn: alto_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column ancho_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: e014ad64-994e-439a-94de-41b0c8fa69f0
+		summarizeBy: none
+		sourceColumn: ancho_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Producto = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("__OLIST_SERVER__", "OlistDW"),
+				    dbo_Dim_Producto = Source{[Schema="dbo",Item="Dim_Producto"]}[Data]
+				in
+				    dbo_Dim_Producto
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+﻿=== PASO 5: verificar 2026-11-06 11:06:20 ===
+{"items": 112650, "ventas": "13591643.70", "pedidos": 98666, "duplicados": 0}
+Codigo salida: 0
+
+=== Filas por tabla en OlistDW ===
+Dim_Cliente               99441
+Dim_Producto              32951
+Dim_Tiempo                  774
+Dim_Vendedor               3095
+Fact_Ventas              112650
+OlistPaqueteInfo              1

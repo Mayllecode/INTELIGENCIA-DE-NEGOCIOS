@@ -1,0 +1,9 @@
+{
+  "source_dir": "../datos",
+  "output_dir": "salidas",
+  "server": "localhost",
+  "database": "OlistDB",
+  "driver": "ODBC Driver 18 for SQL Server",
+  "prepared_schema": "etl_python",
+  "batch_size": 2000
+}

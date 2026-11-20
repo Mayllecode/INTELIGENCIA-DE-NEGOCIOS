@@ -1,0 +1,450 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1200,
+  "model": {
+    "culture": "es-PE",
+    "dataSources": [
+      {
+        "name": "SqlServer localhostSQLEXPRESS OlistDW",
+        "connectionString": "Provider=SQLOLEDB;Data Source=__OLIST_SERVER__;Persist Security Info=false;Integrated Security=SSPI;Initial Catalog=OlistDW",
+        "impersonationMode": "impersonateServiceAccount",
+        "annotations": [
+          {
+            "name": "ConnectionEditUISource",
+            "value": "SqlServer"
+          }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "Dim_Cliente",
+        "columns": [
+          {
+            "name": "cliente_key",
+            "dataType": "int64",
+            "sourceColumn": "cliente_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "customer_city",
+            "dataType": "string",
+            "sourceColumn": "customer_city",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "customer_state",
+            "dataType": "string",
+            "sourceColumn": "customer_state",
+            "sourceProviderType": "WChar"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Cliente",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dbo].[Dim_Cliente].*   FROM [dbo].[Dim_Cliente] ",
+              "dataSource": "SqlServer localhostSQLEXPRESS OlistDW"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dbo].[Dim_Cliente].*   FROM [dbo].[Dim_Cliente] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Dim_Cliente"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      },
+      {
+        "name": "Dim_Producto",
+        "columns": [
+          {
+            "name": "producto_key",
+            "dataType": "int64",
+            "sourceColumn": "producto_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "categoria",
+            "dataType": "string",
+            "sourceColumn": "categoria",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "categoria_en",
+            "dataType": "string",
+            "sourceColumn": "categoria_en",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "peso_g",
+            "dataType": "int64",
+            "sourceColumn": "peso_g",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "largo_cm",
+            "dataType": "int64",
+            "sourceColumn": "largo_cm",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "alto_cm",
+            "dataType": "int64",
+            "sourceColumn": "alto_cm",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "ancho_cm",
+            "dataType": "int64",
+            "sourceColumn": "ancho_cm",
+            "sourceProviderType": "Integer"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Producto",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dbo].[Dim_Producto].*   FROM [dbo].[Dim_Producto] ",
+              "dataSource": "SqlServer localhostSQLEXPRESS OlistDW"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dbo].[Dim_Producto].*   FROM [dbo].[Dim_Producto] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Dim_Producto"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      },
+      {
+        "name": "Dim_Tiempo",
+        "columns": [
+          {
+            "name": "tiempo_key",
+            "dataType": "int64",
+            "sourceColumn": "tiempo_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "fecha",
+            "dataType": "string",
+            "sourceColumn": "fecha",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "anio",
+            "dataType": "int64",
+            "sourceColumn": "anio",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "mes",
+            "dataType": "int64",
+            "sourceColumn": "mes",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "dia",
+            "dataType": "int64",
+            "sourceColumn": "dia",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "trimestre",
+            "dataType": "int64",
+            "sourceColumn": "trimestre",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "nombre_mes",
+            "dataType": "string",
+            "sourceColumn": "nombre_mes",
+            "sourceProviderType": "WChar"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Tiempo",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dbo].[Dim_Tiempo].*   FROM [dbo].[Dim_Tiempo] ",
+              "dataSource": "SqlServer localhostSQLEXPRESS OlistDW"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendario",
+            "levels": [
+              {
+                "name": "anio",
+                "ordinal": 0,
+                "column": "anio"
+              },
+              {
+                "name": "trimestre",
+                "ordinal": 1,
+                "column": "trimestre"
+              },
+              {
+                "name": "nombre_mes",
+                "ordinal": 2,
+                "column": "nombre_mes"
+              },
+              {
+                "name": "dia",
+                "ordinal": 3,
+                "column": "dia"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dbo].[Dim_Tiempo].*   FROM [dbo].[Dim_Tiempo] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Dim_Tiempo"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      },
+      {
+        "name": "Dim_Vendedor",
+        "columns": [
+          {
+            "name": "vendedor_key",
+            "dataType": "int64",
+            "sourceColumn": "vendedor_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "seller_id",
+            "dataType": "string",
+            "sourceColumn": "seller_id",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "seller_city",
+            "dataType": "string",
+            "sourceColumn": "seller_city",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "seller_state",
+            "dataType": "string",
+            "sourceColumn": "seller_state",
+            "sourceProviderType": "WChar"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Vendedor",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dbo].[Dim_Vendedor].*   FROM [dbo].[Dim_Vendedor] ",
+              "dataSource": "SqlServer localhostSQLEXPRESS OlistDW"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dbo].[Dim_Vendedor].*   FROM [dbo].[Dim_Vendedor] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Dim_Vendedor"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      },
+      {
+        "name": "Fact_Ventas",
+        "columns": [
+          {
+            "name": "venta_key",
+            "dataType": "int64",
+            "sourceColumn": "venta_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "tiempo_key",
+            "dataType": "int64",
+            "sourceColumn": "tiempo_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "cliente_key",
+            "dataType": "int64",
+            "sourceColumn": "cliente_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "producto_key",
+            "dataType": "int64",
+            "sourceColumn": "producto_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "vendedor_key",
+            "dataType": "int64",
+            "sourceColumn": "vendedor_key",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "order_item_id",
+            "dataType": "int64",
+            "sourceColumn": "order_item_id",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "precio",
+            "dataType": "double",
+            "sourceColumn": "precio",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "flete",
+            "dataType": "double",
+            "sourceColumn": "flete",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "valor_pago",
+            "dataType": "double",
+            "sourceColumn": "valor_pago",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "review_score",
+            "dataType": "int64",
+            "sourceColumn": "review_score",
+            "sourceProviderType": "Integer"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact_Ventas",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dbo].[Fact_Ventas].*   FROM [dbo].[Fact_Ventas] ",
+              "dataSource": "SqlServer localhostSQLEXPRESS OlistDW"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Ventas",
+            "expression": "SUM(Fact_Ventas[valor_pago])"
+          },
+          {
+            "name": "Cantidad Pedidos",
+            "expression": "DISTINCTCOUNT(Fact_Ventas[order_id])"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dbo].[Fact_Ventas].*   FROM [dbo].[Fact_Ventas] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Fact_Ventas"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dbo"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "8dada577-4650-4de8-a96b-45eca7fb833b",
+        "fromTable": "Fact_Ventas",
+        "fromColumn": "cliente_key",
+        "toTable": "Dim_Cliente",
+        "toColumn": "cliente_key"
+      },
+      {
+        "name": "58f93ce9-9fad-48d7-a125-2b68883ded72",
+        "fromTable": "Fact_Ventas",
+        "fromColumn": "producto_key",
+        "toTable": "Dim_Producto",
+        "toColumn": "producto_key"
+      },
+      {
+        "name": "27840d55-7278-49fb-860c-45cd6c35a93e",
+        "fromTable": "Fact_Ventas",
+        "fromColumn": "tiempo_key",
+        "toTable": "Dim_Tiempo",
+        "toColumn": "tiempo_key"
+      },
+      {
+        "name": "5c03a8ea-811b-44f5-921e-d0a7684cabf1",
+        "fromTable": "Fact_Ventas",
+        "fromColumn": "vendedor_key",
+        "toTable": "Dim_Vendedor",
+        "toColumn": "vendedor_key"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "400"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}

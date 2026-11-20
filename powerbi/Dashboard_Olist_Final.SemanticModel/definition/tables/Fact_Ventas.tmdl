@@ -1,0 +1,140 @@
+table Fact_Ventas
+	lineageTag: 77795c72-406f-4feb-ba0c-7e749916760b
+
+	column venta_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 27357bfb-fa35-4435-bb75-2f28606763a0
+		summarizeBy: sum
+		sourceColumn: venta_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiempo_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1be93ac0-b87a-4dfb-818f-8e602d3e0911
+		summarizeBy: none
+		sourceColumn: tiempo_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8e97280f-e190-4278-8bb3-d5d40d4c660a
+		summarizeBy: none
+		sourceColumn: cliente_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column producto_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dc46d365-16e6-4055-a00a-7f6e5b184266
+		summarizeBy: none
+		sourceColumn: producto_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendedor_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ea1d8773-5972-4b80-b630-63743dcf437e
+		summarizeBy: none
+		sourceColumn: vendedor_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 18dd2e6c-fff2-4e8d-ac6a-791079d836f0
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8bb5794d-0396-4d30-a8e7-c92f600b4368
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column precio
+		dataType: double
+		lineageTag: d6419a92-9faf-4276-a5ab-f94ddf0a0168
+		summarizeBy: sum
+		sourceColumn: precio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column flete
+		dataType: double
+		lineageTag: b1805608-9e49-44df-8ecd-ae1e331b0998
+		summarizeBy: sum
+		sourceColumn: flete
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_pago
+		dataType: double
+		lineageTag: 5b611480-2630-44a1-9c58-d1bf11555dfc
+		summarizeBy: sum
+		sourceColumn: valor_pago
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 2410f1a6-e237-4463-a4bd-d62a7b1183ed
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo Satisfacción' =
+			VAR _score = Fact_Ventas[review_score]
+			RETURN SWITCH(TRUE(), ISBLANK(_score), "Sin reseña", _score IN {1, 2}, "Insatisfecho (1–2)", _score = 3, "Neutral (3)", _score IN {4, 5}, "Satisfecho (4–5)", "Fuera de rango")
+		dataType: string
+		lineageTag: eba84217-4435-499c-83b0-76d36c3f6bec
+		summarizeBy: none
+
+	partition Fact_Ventas = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "OlistDW"),
+				    dbo_Fact_Ventas = Source{[Schema="dbo",Item="Fact_Ventas"]}[Data]
+				in
+				    dbo_Fact_Ventas
+
+	annotation PBI_ResultType = Table
+

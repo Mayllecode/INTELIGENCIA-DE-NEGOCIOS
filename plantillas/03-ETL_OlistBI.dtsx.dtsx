@@ -1,0 +1,2406 @@
+<?xml version="1.0"?>
+<DTS:Executable DTS:ProtectionLevel="0" xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/5/2026 10:35:44 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LUIS"
+  DTS:CreatorName="LUIS\luism"
+  DTS:DelayValidation="True"
+  DTS:DTSID="{4D1967B0-507A-4627-BA15-55F4F63A1215}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="10250"
+  DTS:ObjectName="ETL_OlistBI dtsx"
+  DTS:PackageType="5"
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{CF698C05-AE9E-445A-AF46-18C5DD987F06}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[__OLIST_SERVER__.OlistDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{585312A2-993E-44B4-9503-4A073A8E9583}"
+      DTS:ObjectName="__OLIST_SERVER__.OlistDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=__OLIST_SERVER__;Initial Catalog=OlistDB;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{585312A2-993E-44B4-9503-4A073A8E9583}__OLIST_SERVER__.OlistDB;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[__OLIST_SERVER__.OlistDW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{6E76E4D5-A3E0-47B2-BE28-79BD7DC948FA}"
+      DTS:ObjectName="__OLIST_SERVER__.OlistDW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=__OLIST_SERVER__;Initial Catalog=OlistDW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{6E76E4D5-A3E0-47B2-BE28-79BD7DC948FA}__OLIST_SERVER__.OlistDW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[__OLIST_SERVER__.OlistDW 1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{42500DAE-FD4B-4C5C-9739-7513F5326AA9}"
+      DTS:ObjectName="__OLIST_SERVER__.OlistDW 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=__OLIST_SERVER__;Initial Catalog=OlistDW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{42500DAE-FD4B-4C5C-9739-7513F5326AA9}__OLIST_SERVER__.OlistDW 1;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Cargar Dim_Cliente"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{9E94AE8D-621E-4EEB-8A1F-48C0664C2153}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar Dim_Cliente"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Cargar Dim_Cliente\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[Dim_Cliente]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dim_Cliente\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[__OLIST_SERVER__.OlistDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[__OLIST_SERVER__.OlistDW]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cargar Dim_Cliente\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Dim_Cliente\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[customer_id]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="customer_id"
+                      externalMetadataColumnId="Package\Cargar Dim_Cliente\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[customer_id]"
+                      lineageId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[customer_id]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Cliente\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[customer_city]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="customer_city"
+                      externalMetadataColumnId="Package\Cargar Dim_Cliente\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[customer_city]"
+                      lineageId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[customer_city]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Cliente\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[customer_state]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="customer_state"
+                      externalMetadataColumnId="Package\Cargar Dim_Cliente\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[customer_state]"
+                      lineageId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[customer_state]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Cliente\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[cliente_key]"
+                      dataType="i4"
+                      name="cliente_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Cliente\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[customer_id]"
+                      dataType="wstr"
+                      length="50"
+                      name="customer_id" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Cliente\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[customer_city]"
+                      dataType="wstr"
+                      length="100"
+                      name="customer_city" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Cliente\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[customer_state]"
+                      dataType="wstr"
+                      length="10"
+                      name="customer_state" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dim_Cliente\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Cargar Dim_Cliente\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dim_Cliente\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Cliente\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Cliente\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Cliente\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dim_Cliente\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT customer_id, customer_city, customer_state
+FROM OlistDB.etl_python.olist_customers_dataset;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parámetros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dim_Cliente\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[__OLIST_SERVER__.OlistDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[__OLIST_SERVER__.OlistDB]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[customer_id]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[customer_id]"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[customer_id]"
+                      name="customer_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[customer_city]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[customer_city]"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[customer_city]"
+                      name="customer_city"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[customer_state]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[customer_state]"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[customer_state]"
+                      name="customer_state"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[customer_id]"
+                      dataType="wstr"
+                      length="50"
+                      name="customer_id" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[customer_city]"
+                      dataType="wstr"
+                      length="50"
+                      name="customer_city" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[customer_state]"
+                      dataType="wstr"
+                      length="50"
+                      name="customer_state" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[customer_id]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[customer_id]"
+                      name="customer_id" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[customer_city]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[customer_city]"
+                      name="customer_city" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[customer_state]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[customer_state]"
+                      name="customer_state" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Cargar Dim_Cliente.Paths[Salida de origen de OLE DB]"
+              endId="Package\Cargar Dim_Cliente\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Cargar Dim_Cliente\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Cargar Dim_Producto"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{EE026EE9-FE75-4F32-9D36-EFA49F659040}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar Dim_Producto"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Cargar Dim_Producto\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[Dim_Producto]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dim_Producto\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[__OLIST_SERVER__.OlistDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[__OLIST_SERVER__.OlistDW]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[product_id]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="product_id"
+                      externalMetadataColumnId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[product_id]"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_id]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[categoria]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="categoria"
+                      externalMetadataColumnId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[categoria]"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[categoria]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[categoria_en]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="categoria_en"
+                      externalMetadataColumnId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[categoria_en]"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[categoria_en]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[peso_g]"
+                      cachedDataType="i4"
+                      cachedName="peso_g"
+                      externalMetadataColumnId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[peso_g]"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[peso_g]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[largo_cm]"
+                      cachedDataType="i4"
+                      cachedName="largo_cm"
+                      externalMetadataColumnId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[largo_cm]"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[largo_cm]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[alto_cm]"
+                      cachedDataType="i4"
+                      cachedName="alto_cm"
+                      externalMetadataColumnId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[alto_cm]"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[alto_cm]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[ancho_cm]"
+                      cachedDataType="i4"
+                      cachedName="ancho_cm"
+                      externalMetadataColumnId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ancho_cm]"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ancho_cm]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[producto_key]"
+                      dataType="i4"
+                      name="producto_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[product_id]"
+                      dataType="wstr"
+                      length="50"
+                      name="product_id" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[categoria]"
+                      dataType="wstr"
+                      length="100"
+                      name="categoria" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[categoria_en]"
+                      dataType="wstr"
+                      length="100"
+                      name="categoria_en" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[peso_g]"
+                      dataType="i4"
+                      name="peso_g" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[largo_cm]"
+                      dataType="i4"
+                      name="largo_cm" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[alto_cm]"
+                      dataType="i4"
+                      name="alto_cm" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[ancho_cm]"
+                      dataType="i4"
+                      name="ancho_cm" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dim_Producto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Producto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Producto\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dim_Producto\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+    p.product_id, 
+    p.product_category_name AS categoria,
+    t.product_category_name_english AS categoria_en,
+    p.product_weight_g AS peso_g,
+    p.product_length_cm AS largo_cm,
+    p.product_height_cm AS alto_cm,
+    p.product_width_cm AS ancho_cm
+FROM OlistDB.etl_python.olist_products_dataset p
+LEFT JOIN OlistDB.etl_python.product_category_name_translation t
+    ON p.product_category_name = t.product_category_name;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parámetros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dim_Producto\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[__OLIST_SERVER__.OlistDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[__OLIST_SERVER__.OlistDB]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_id]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[product_id]"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_id]"
+                      name="product_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[categoria]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[categoria]"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[categoria]"
+                      name="categoria"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[categoria_en]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[categoria_en]"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[categoria_en]"
+                      name="categoria_en"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[peso_g]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[peso_g]"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[peso_g]"
+                      name="peso_g"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[largo_cm]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[largo_cm]"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[largo_cm]"
+                      name="largo_cm"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[alto_cm]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[alto_cm]"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[alto_cm]"
+                      name="alto_cm"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ancho_cm]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ancho_cm]"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ancho_cm]"
+                      name="ancho_cm"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[product_id]"
+                      dataType="wstr"
+                      length="50"
+                      name="product_id" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[categoria]"
+                      dataType="wstr"
+                      length="50"
+                      name="categoria" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[categoria_en]"
+                      dataType="wstr"
+                      length="50"
+                      name="categoria_en" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[peso_g]"
+                      dataType="i4"
+                      name="peso_g" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[largo_cm]"
+                      dataType="i4"
+                      name="largo_cm" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[alto_cm]"
+                      dataType="i4"
+                      name="alto_cm" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ancho_cm]"
+                      dataType="i4"
+                      name="ancho_cm" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[product_id]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[product_id]"
+                      name="product_id" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[categoria]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[categoria]"
+                      name="categoria" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[categoria_en]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[categoria_en]"
+                      name="categoria_en" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[peso_g]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[peso_g]"
+                      name="peso_g" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[largo_cm]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[largo_cm]"
+                      name="largo_cm" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[alto_cm]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[alto_cm]"
+                      name="alto_cm" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ancho_cm]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ancho_cm]"
+                      name="ancho_cm" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Cargar Dim_Producto.Paths[Salida de origen de OLE DB]"
+              endId="Package\Cargar Dim_Producto\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Cargar Dim_Producto\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Cargar Dim_Tiempo"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{B73BFB09-2BE4-431E-A1A1-E40265F6AAEB}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar Dim_Tiempo"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Cargar Dim_Tiempo\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[Dim_Tiempo]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[__OLIST_SERVER__.OlistDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[__OLIST_SERVER__.OlistDW]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[anio]"
+                      cachedDataType="i4"
+                      cachedName="anio"
+                      externalMetadataColumnId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[anio]"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[anio]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[mes]"
+                      cachedDataType="i4"
+                      cachedName="mes"
+                      externalMetadataColumnId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[mes]"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[mes]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[dia]"
+                      cachedDataType="i4"
+                      cachedName="dia"
+                      externalMetadataColumnId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[dia]"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[dia]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[trimestre]"
+                      cachedDataType="i4"
+                      cachedName="trimestre"
+                      externalMetadataColumnId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[trimestre]"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[trimestre]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[nombre_mes]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="nombre_mes"
+                      externalMetadataColumnId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[nombre_mes]"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[nombre_mes]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[fecha]"
+                      cachedDataType="dbDate"
+                      cachedName="fecha"
+                      externalMetadataColumnId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[fecha]"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[tiempo_key]"
+                      dataType="i4"
+                      name="tiempo_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[fecha]"
+                      dataType="dbDate"
+                      name="fecha" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[anio]"
+                      dataType="i4"
+                      name="anio" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[mes]"
+                      dataType="i4"
+                      name="mes" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[dia]"
+                      dataType="i4"
+                      name="dia" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[trimestre]"
+                      dataType="i4"
+                      name="trimestre" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[nombre_mes]"
+                      dataType="wstr"
+                      length="20"
+                      name="nombre_mes" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dim_Tiempo\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SET LANGUAGE us_english; WITH rango AS (
+    SELECT CAST(MIN(order_purchase_timestamp) AS DATE) AS f_min,
+           CAST(MAX(order_purchase_timestamp) AS DATE) AS f_max
+    FROM OlistDB.etl_python.olist_orders_dataset
+    WHERE order_purchase_timestamp IS NOT NULL
+),
+fechas AS (
+    SELECT f_min AS fecha, f_max FROM rango
+    UNION ALL
+    SELECT DATEADD(DAY, 1, fecha), f_max FROM fechas WHERE fecha &lt; f_max
+)
+SELECT fecha,
+       YEAR(fecha) AS anio,
+       MONTH(fecha) AS mes,
+       DAY(fecha) AS dia,
+       DATEPART(QUARTER, fecha) AS trimestre,
+       DATENAME(MONTH, fecha) AS nombre_mes
+FROM fechas
+OPTION (MAXRECURSION 0);</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parámetros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[__OLIST_SERVER__.OlistDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[__OLIST_SERVER__.OlistDB]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[anio]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[anio]"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[anio]"
+                      name="anio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[mes]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[mes]"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[mes]"
+                      name="mes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[dia]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[dia]"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[dia]"
+                      name="dia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[trimestre]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[trimestre]"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[trimestre]"
+                      name="trimestre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[nombre_mes]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[nombre_mes]"
+                      length="30"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[nombre_mes]"
+                      name="nombre_mes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[fecha]"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha]"
+                      name="fecha"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[fecha]"
+                      dataType="dbDate"
+                      name="fecha" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[anio]"
+                      dataType="i4"
+                      name="anio" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[mes]"
+                      dataType="i4"
+                      name="mes" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[dia]"
+                      dataType="i4"
+                      name="dia" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[trimestre]"
+                      dataType="i4"
+                      name="trimestre" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[nombre_mes]"
+                      dataType="wstr"
+                      length="30"
+                      name="nombre_mes" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[anio]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[anio]"
+                      name="anio" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[mes]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[mes]"
+                      name="mes" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[dia]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[dia]"
+                      name="dia" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[trimestre]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[trimestre]"
+                      name="trimestre" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[nombre_mes]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[nombre_mes]"
+                      name="nombre_mes" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[fecha]"
+                      dataType="dbDate"
+                      lineageId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[fecha]"
+                      name="fecha" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Cargar Dim_Tiempo.Paths[Salida de origen de OLE DB]"
+              endId="Package\Cargar Dim_Tiempo\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Cargar Dim_Tiempo\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Cargar Dim_Vendedor"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{12522C1B-1DDA-4C30-8244-88818D0E5FCA}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar Dim_Vendedor"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Cargar Dim_Vendedor\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[Dim_Vendedor]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[__OLIST_SERVER__.OlistDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[__OLIST_SERVER__.OlistDW]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[seller_id]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="seller_id"
+                      externalMetadataColumnId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[seller_id]"
+                      lineageId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[seller_id]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[seller_city]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="seller_city"
+                      externalMetadataColumnId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[seller_city]"
+                      lineageId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[seller_city]" />
+                    <inputColumn
+                      refId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[seller_state]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="seller_state"
+                      externalMetadataColumnId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[seller_state]"
+                      lineageId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[seller_state]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[vendedor_key]"
+                      dataType="i4"
+                      name="vendedor_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[seller_id]"
+                      dataType="wstr"
+                      length="50"
+                      name="seller_id" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[seller_city]"
+                      dataType="wstr"
+                      length="100"
+                      name="seller_city" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[seller_state]"
+                      dataType="wstr"
+                      length="10"
+                      name="seller_state" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Dim_Vendedor\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT seller_id, seller_city, seller_state
+FROM OlistDB.etl_python.olist_sellers_dataset;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parámetros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[__OLIST_SERVER__.OlistDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[__OLIST_SERVER__.OlistDB]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[seller_id]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[seller_id]"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[seller_id]"
+                      name="seller_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[seller_city]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[seller_city]"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[seller_city]"
+                      name="seller_city"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[seller_state]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[seller_state]"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[seller_state]"
+                      name="seller_state"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[seller_id]"
+                      dataType="wstr"
+                      length="50"
+                      name="seller_id" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[seller_city]"
+                      dataType="wstr"
+                      length="50"
+                      name="seller_city" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[seller_state]"
+                      dataType="wstr"
+                      length="50"
+                      name="seller_state" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[seller_id]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[seller_id]"
+                      name="seller_id" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[seller_city]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[seller_city]"
+                      name="seller_city" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[seller_state]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[seller_state]"
+                      name="seller_state" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Cargar Dim_Vendedor.Paths[Salida de origen de OLE DB]"
+              endId="Package\Cargar Dim_Vendedor\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Cargar Dim_Vendedor\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Cargar Fact_Ventas"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{FF952DE7-DAB3-4075-A5C3-E7139795175D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cargar Fact_Ventas"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Cargar Fact_Ventas\Destino de OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino de OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[Fact_Ventas]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[__OLIST_SERVER__.OlistDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[__OLIST_SERVER__.OlistDW]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[tiempo_key]"
+                      cachedDataType="i4"
+                      cachedName="tiempo_key"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[tiempo_key]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[tiempo_key]" />
+                    <inputColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[cliente_key]"
+                      cachedDataType="i4"
+                      cachedName="cliente_key"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[cliente_key]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cliente_key]" />
+                    <inputColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[producto_key]"
+                      cachedDataType="i4"
+                      cachedName="producto_key"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[producto_key]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[producto_key]" />
+                    <inputColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[vendedor_key]"
+                      cachedDataType="i4"
+                      cachedName="vendedor_key"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[vendedor_key]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[vendedor_key]" />
+                    <inputColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[order_id]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="order_id"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[order_id]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[order_id]" />
+                    <inputColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[order_item_id]"
+                      cachedDataType="i4"
+                      cachedName="order_item_id"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[order_item_id]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[order_item_id]" />
+                    <inputColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[precio]"
+                      cachedDataType="numeric"
+                      cachedName="precio"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[precio]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[precio]" />
+                    <inputColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[flete]"
+                      cachedDataType="numeric"
+                      cachedName="flete"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[flete]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[flete]" />
+                    <inputColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[valor_pago]"
+                      cachedDataType="numeric"
+                      cachedName="valor_pago"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[valor_pago]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[valor_pago]" />
+                    <inputColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].Columns[review_score]"
+                      cachedDataType="ui1"
+                      cachedName="review_score"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[review_score]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[review_score]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[venta_key]"
+                      dataType="i4"
+                      name="venta_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[tiempo_key]"
+                      dataType="i4"
+                      name="tiempo_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[cliente_key]"
+                      dataType="i4"
+                      name="cliente_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[producto_key]"
+                      dataType="i4"
+                      name="producto_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[vendedor_key]"
+                      dataType="i4"
+                      name="vendedor_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[order_id]"
+                      dataType="wstr"
+                      length="50"
+                      name="order_id" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[order_item_id]"
+                      dataType="i4"
+                      name="order_item_id" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[precio]"
+                      dataType="numeric"
+                      name="precio"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[flete]"
+                      dataType="numeric"
+                      name="flete"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[valor_pago]"
+                      dataType="numeric"
+                      name="valor_pago"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB].ExternalColumns[review_score]"
+                      dataType="i4"
+                      name="review_score" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Fact_Ventas\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Fact_Ventas\Destino de OLE DB.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cargar Fact_Ventas\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+    dt.tiempo_key,
+    dc.cliente_key,
+    dp.producto_key,
+    dv.vendedor_key,
+    oi.order_id,
+    oi.order_item_id,
+    CAST(oi.price AS decimal(10,2)) AS precio,
+    CAST(oi.freight_value AS decimal(10,2)) AS flete,
+    CAST(pay.total_pago AS decimal(10,2)) AS valor_pago,
+    rev.review_score
+FROM OlistDB.etl_python.olist_order_items_dataset oi
+INNER JOIN OlistDB.etl_python.olist_orders_dataset o ON oi.order_id = o.order_id
+INNER JOIN Dim_Tiempo dt ON dt.fecha = CAST(o.order_purchase_timestamp AS DATE)
+INNER JOIN Dim_Cliente dc ON dc.customer_id = o.customer_id
+INNER JOIN Dim_Producto dp ON dp.product_id = oi.product_id
+INNER JOIN Dim_Vendedor dv ON dv.seller_id = oi.seller_id
+LEFT JOIN (
+    SELECT order_id, SUM(payment_value) AS total_pago
+    FROM OlistDB.etl_python.olist_order_payments_dataset
+    GROUP BY order_id
+) pay ON pay.order_id = oi.order_id
+LEFT JOIN (
+    SELECT order_id, MIN(review_score) AS review_score
+    FROM OlistDB.etl_python.olist_order_reviews_dataset
+    GROUP BY order_id
+) rev ON rev.order_id = oi.order_id;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parámetros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[__OLIST_SERVER__.OlistDW]"
+                  connectionManagerRefId="Package.ConnectionManagers[__OLIST_SERVER__.OlistDW]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[tiempo_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[tiempo_key]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[tiempo_key]"
+                      name="tiempo_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cliente_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cliente_key]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cliente_key]"
+                      name="cliente_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[producto_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[producto_key]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[producto_key]"
+                      name="producto_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[vendedor_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[vendedor_key]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[vendedor_key]"
+                      name="vendedor_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[order_id]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[order_id]"
+                      length="50"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[order_id]"
+                      name="order_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[order_item_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[order_item_id]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[order_item_id]"
+                      name="order_item_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[precio]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[precio]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[precio]"
+                      name="precio"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[flete]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[flete]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[flete]"
+                      name="flete"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[valor_pago]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[valor_pago]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[valor_pago]"
+                      name="valor_pago"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[review_score]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[review_score]"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[review_score]"
+                      name="review_score"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[tiempo_key]"
+                      dataType="i4"
+                      name="tiempo_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cliente_key]"
+                      dataType="i4"
+                      name="cliente_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[producto_key]"
+                      dataType="i4"
+                      name="producto_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[vendedor_key]"
+                      dataType="i4"
+                      name="vendedor_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[order_id]"
+                      dataType="wstr"
+                      length="50"
+                      name="order_id" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[order_item_id]"
+                      dataType="i4"
+                      name="order_item_id" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[precio]"
+                      dataType="numeric"
+                      name="precio"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[flete]"
+                      dataType="numeric"
+                      name="flete"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[valor_pago]"
+                      dataType="numeric"
+                      name="valor_pago"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[review_score]"
+                      dataType="ui1"
+                      name="review_score" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[tiempo_key]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[tiempo_key]"
+                      name="tiempo_key" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cliente_key]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cliente_key]"
+                      name="cliente_key" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[producto_key]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[producto_key]"
+                      name="producto_key" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[vendedor_key]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[vendedor_key]"
+                      name="vendedor_key" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[order_id]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[order_id]"
+                      name="order_id" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[order_item_id]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[order_item_id]"
+                      name="order_item_id" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[precio]"
+                      dataType="numeric"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[precio]"
+                      name="precio"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[flete]"
+                      dataType="numeric"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[flete]"
+                      name="flete"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[valor_pago]"
+                      dataType="numeric"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[valor_pago]"
+                      name="valor_pago"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[review_score]"
+                      dataType="ui1"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[review_score]"
+                      name="review_score" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Cargar Fact_Ventas.Paths[Salida de origen de OLE DB]"
+              endId="Package\Cargar Fact_Ventas\Destino de OLE DB.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de origen de OLE DB"
+              startId="Package\Cargar Fact_Ventas\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Limpiar OlistDW"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{AAF86565-27B0-4DEC-AE83-536CE0A90E39}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpiar OlistDW"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{6E76E4D5-A3E0-47B2-BE28-79BD7DC948FA}"
+          SQLTask:SqlStatementSource="IF OBJECT_ID(N'dbo.OlistPaqueteInfo', N'U') IS NULL THROW 51120, N'Inicializa OlistDW con Olist.ps1 antes de ejecutar el paquete.', 1; IF NOT EXISTS (SELECT 1 FROM dbo.OlistPaqueteInfo WHERE marca='OlistReproducible-v1') THROW 51121, N'OlistDW no pertenece a este paquete.', 1; DELETE FROM Fact_Ventas; DELETE FROM Dim_Tiempo; DELETE FROM Dim_Cliente; DELETE FROM Dim_Producto; DELETE FROM Dim_Vendedor; DBCC CHECKIDENT ('Dim_Tiempo', RESEED, 0); DBCC CHECKIDENT ('Dim_Cliente', RESEED, 0); DBCC CHECKIDENT ('Dim_Producto', RESEED, 0); DBCC CHECKIDENT ('Dim_Vendedor', RESEED, 0); DBCC CHECKIDENT ('Fact_Ventas', RESEED, 0);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Python - Preparar y cargar OlistDB"
+      DTS:CreationName="Microsoft.SqlServer.Dts.Tasks.ExecuteProcess.ExecuteProcess, Microsoft.SqlServer.ExecProcTask, Version=17.100.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"
+      DTS:DelayValidation="True"
+      DTS:Description="Valida CSV, genera auditoria y carga OlistDB.etl_python antes de reconstruir el DW."
+      DTS:DTSID="{A7897FA8-5FD7-4DA1-B926-C84C730BD44D}"
+      DTS:ExecutableType="Microsoft.SqlServer.Dts.Tasks.ExecuteProcess.ExecuteProcess, Microsoft.SqlServer.ExecProcTask, Version=17.100.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Python - Preparar y cargar OlistDB"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="__OLIST_ROOT__\etl_python\.venv\Scripts\python.exe"
+          Arguments="&quot;__OLIST_ROOT__\etl_python\etl.py&quot; ejecutar --config &quot;__OLIST_ROOT__\etl_python\config.json&quot;"
+          WorkingDirectory="__OLIST_ROOT__\etl_python"
+          TimeOut="1800" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{5EAF0569-C373-43F1-9408-181A9DA194F1}"
+      DTS:From="Package\Limpiar OlistDW"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\Cargar Dim_Tiempo" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{01F68E9B-E870-42A4-AD3D-AA75581CBCF9}"
+      DTS:From="Package\Cargar Dim_Tiempo"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\Cargar Dim_Cliente" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{25AD47B3-6C4F-48A0-9BC9-245B5F0D94DC}"
+      DTS:From="Package\Cargar Dim_Cliente"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 2"
+      DTS:To="Package\Cargar Dim_Producto" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{9AB8212D-21FE-4CCB-8A57-68AD5FA5A33D}"
+      DTS:From="Package\Cargar Dim_Producto"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 3"
+      DTS:To="Package\Cargar Dim_Vendedor" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{01111D23-7BA0-475F-BC53-DC2E169D5C9F}"
+      DTS:From="Package\Cargar Dim_Vendedor"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 4"
+      DTS:To="Package\Cargar Fact_Ventas" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{F3E60334-AB8A-48BB-BF17-2997AA7CB84C\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{F3E60334-AB8A-48BB-BF17-2997AA7CB84C}"
+      DTS:From="Package\Python - Preparar y cargar OlistDB"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{F3E60334-AB8A-48BB-BF17-2997AA7CB84C}"
+      DTS:To="Package\Limpiar OlistDW" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="169.6,41.6"
+          Id="Package\Cargar Dim_Cliente"
+          TopLeft="528.957143895663,158.123529545153" />
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\Cargar Dim_Producto"
+          TopLeft="273.442857647672,154.95882375463" />
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\Cargar Dim_Tiempo"
+          TopLeft="532.757143906306,58.0529413085183" />
+        <NodeLayout
+          Size="182.4,41.6"
+          Id="Package\Cargar Dim_Vendedor"
+          TopLeft="52.5571428951561,256.55882375463" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Cargar Fact_Ventas"
+          TopLeft="355.700000670552,258.747059135886" />
+        <NodeLayout
+          Size="153.6,41.6"
+          Id="Package\Limpiar OlistDW"
+          TopLeft="314.814286279922,54.3352941638973" />
+        <NodeLayout
+          Size="240.8,41.6"
+          Id="Package\Python - Preparar y cargar OlistDB"
+          TopLeft="7.64285714741874,23.0882352787008" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="468.414286279922,76.9941177362078">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="64.3428576263848,0"
+              Start="0,0"
+              End="56.8428576263848,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="56.8428576263848,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="616.257143900985,99.6529413085183">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58.4705882366346"
+              Start="0,0"
+              End="0,50.9705882366346">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.9705882366346" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 2]"
+          TopLeft="528.957143895663,177.341176649892">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-76.3142862479909,0"
+              Start="0,0"
+              End="-68.8142862479909,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-68.8142862479909,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 3]"
+          TopLeft="363.042857647672,196.55882375463">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-219.285714752516,60"
+              Start="0,0"
+              End="-219.285714752516,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="-4,30" />
+                  <mssgle:LineSegment
+                    End="-215.285714752516,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-215.285714752516,30"
+                    Point2="-219.285714752516,30"
+                    Point3="-219.285714752516,34" />
+                  <mssgle:LineSegment
+                    End="-219.285714752516,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 4]"
+          TopLeft="234.957142895156,278.452941445258">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="120.742857775396,0"
+              Start="0,0"
+              End="113.242857775396,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="113.242857775396,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{F3E60334-AB8A-48BB-BF17-2997AA7CB84C\}]"
+          TopLeft="248.442857147419,43.8882352787008">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="66.3714291325029,31.2470588851964"
+              Start="0,0"
+              End="58.8714291325029,31.2470588851964">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="29.1857145662514,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="29.1857145662514,0"
+                    Point2="33.1857145662514,0"
+                    Point3="33.1857145662514,4" />
+                  <mssgle:LineSegment
+                    End="33.1857145662514,27.2470588851964" />
+                  <mssgle:CubicBezierSegment
+                    Point1="33.1857145662514,27.2470588851964"
+                    Point2="33.1857145662514,31.2470588851964"
+                    Point3="37.1857145662514,31.2470588851964" />
+                  <mssgle:LineSegment
+                    End="58.8714291325029,31.2470588851964" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

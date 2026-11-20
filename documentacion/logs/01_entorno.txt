@@ -1,0 +1,16 @@
+﻿=== PASO 1: entorno Python 2026-11-06 11:02:49 ===
+Python 3.12.10
+python.exe : 
+En línea: 1 Carácter: 557
++ ...  --version; & .\etl_python\.venv\Scripts\python.exe -m pip install -q ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: C:\Users\USUARIO\Desktop\PROYECTO 
+HERRERA\Olist_Equipo\Olist_Equipo\etl_python\.venv\Scripts\python.exe -m pip install --upgrade pip
+Package Version
+------- -------
+pip     25.0.1
+pyodbc  5.3.0

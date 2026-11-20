@@ -1,0 +1,225 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "f6a001b002c003d004e0",
+  "displayName": "6. Vendedores",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "f6table0000000000004",
+      "target": "8a3c4172df2e543eeced",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6table0000000000004",
+      "target": "734d1527ffe62f846ab4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6table0000000000004",
+      "target": "665c4c0304845785c34f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6table0000000000004",
+      "target": "f6scatter00000000005",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6table0000000000004",
+      "target": "f6states00000000006",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6table0000000000004",
+      "target": "65605fdf6c161d91d5bc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6table0000000000004",
+      "target": "06d6f76d62fe85b31c80",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6table0000000000004",
+      "target": "cd4b9e1cc6a09596c148",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6table0000000000004",
+      "target": "880aef68eef9806b0731",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6table0000000000004",
+      "target": "d4a7746450464cdb33fb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6table0000000000004",
+      "target": "2468996986267f72d8dc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6scatter00000000005",
+      "target": "8a3c4172df2e543eeced",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6scatter00000000005",
+      "target": "734d1527ffe62f846ab4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6scatter00000000005",
+      "target": "665c4c0304845785c34f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6scatter00000000005",
+      "target": "f6table0000000000004",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6scatter00000000005",
+      "target": "f6states00000000006",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6scatter00000000005",
+      "target": "65605fdf6c161d91d5bc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6scatter00000000005",
+      "target": "06d6f76d62fe85b31c80",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6scatter00000000005",
+      "target": "cd4b9e1cc6a09596c148",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6scatter00000000005",
+      "target": "880aef68eef9806b0731",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6scatter00000000005",
+      "target": "d4a7746450464cdb33fb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6scatter00000000005",
+      "target": "2468996986267f72d8dc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6states00000000006",
+      "target": "8a3c4172df2e543eeced",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6states00000000006",
+      "target": "734d1527ffe62f846ab4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6states00000000006",
+      "target": "665c4c0304845785c34f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6states00000000006",
+      "target": "f6table0000000000004",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6states00000000006",
+      "target": "f6scatter00000000005",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f6states00000000006",
+      "target": "65605fdf6c161d91d5bc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6states00000000006",
+      "target": "06d6f76d62fe85b31c80",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6states00000000006",
+      "target": "cd4b9e1cc6a09596c148",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6states00000000006",
+      "target": "880aef68eef9806b0731",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6states00000000006",
+      "target": "d4a7746450464cdb33fb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f6states00000000006",
+      "target": "2468996986267f72d8dc",
+      "type": "NoFilter"
+    }
+  ]
+}

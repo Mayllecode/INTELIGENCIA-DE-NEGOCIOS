@@ -1,0 +1,24 @@
+model Model
+	culture: es-PE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim_Cliente","Dim_Producto","Dim_Tiempo","Fact_Ventas","Dim_Vendedor","_Medidas"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode","MCP-PBIModeling"]
+
+ref table Dim_Cliente
+ref table Dim_Producto
+ref table Dim_Tiempo
+ref table Fact_Ventas
+ref table Dim_Vendedor
+ref table _Medidas
+
+ref cultureInfo es-PE
+

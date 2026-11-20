@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe Proyecto BI Olist</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --navy:#111C3C; --deep:#070E2A; --gold:#F5A623; --violet:#6B6BD6; --green:#17A67E; --ink:#1d2433; --muted:#5b6478; --line:#d9deea; --soft:#f3f5fb; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.5; margin: 0; background: #fff; }
+  h1, h2, h3 { color: var(--navy); line-height: 1.25; }
+  h2 { font-size: 17pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 3px solid var(--gold); }
+  h3 { font-size: 12.5pt; margin: 6mm 0 2mm; }
+  p { margin: 0 0 2.6mm; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .cover { height: 262mm; background: var(--deep); color: #fff; padding: 28mm 20mm; display: flex; flex-direction: column; justify-content: space-between; border-radius: 4mm; }
+  .cover .brand { color: var(--gold); font-size: 34pt; font-weight: 700; letter-spacing: 1px; }
+  .cover .sub { color: #c9d2ea; font-size: 11pt; letter-spacing: 2px; text-transform: uppercase; }
+  .cover h1 { color: #fff; font-size: 26pt; margin: 18mm 0 4mm; }
+  .cover .lead { color: #c9d2ea; font-size: 13pt; max-width: 140mm; }
+  .cover table { color: #e6ebf7; font-size: 11pt; border-collapse: collapse; }
+  .cover td { padding: 2mm 6mm 2mm 0; vertical-align: top; }
+  .cover td:first-child { color: var(--gold); font-weight: 600; white-space: nowrap; }
+  .blank { display: inline-block; min-width: 95mm; border-bottom: 1px solid #8090b8; }
+  .shot { margin: 3mm 0 2mm; border: 1px solid var(--line); border-radius: 2mm; overflow: hidden; break-inside: avoid; }
+  .shot img { display: block; width: 100%; }
+  .cap { font-size: 8.8pt; color: var(--muted); margin: 0 0 4mm; }
+  .step { display: flex; gap: 3mm; align-items: baseline; }
+  .num { flex: none; background: var(--gold); color: var(--deep); font-weight: 700; border-radius: 50%; width: 8mm; height: 8mm; display: inline-flex; align-items: center; justify-content: center; font-size: 11pt; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: var(--soft); padding: 0.3mm 1.2mm; border-radius: 1mm; }
+  pre { font-family: Consolas, monospace; font-size: 8.8pt; background: var(--deep); color: #f3d38a; padding: 3mm 4mm; border-radius: 2mm; white-space: pre-wrap; margin: 2mm 0 3mm; }
+  table.t { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; break-inside: avoid; }
+  table.t th { background: var(--navy); color: #fff; text-align: left; padding: 1.6mm 2.5mm; font-weight: 600; }
+  table.t td { padding: 1.4mm 2.5mm; border-bottom: 1px solid var(--line); }
+  table.t tr:nth-child(even) td { background: var(--soft); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .ok { color: var(--green); font-weight: 700; }
+  .box { background: var(--soft); border-left: 4px solid var(--violet); padding: 3mm 4mm; border-radius: 1mm; margin: 3mm 0; break-inside: avoid; }
+  .box.gold { border-left-color: var(--gold); }
+  .flow { display: flex; align-items: stretch; gap: 1.5mm; margin: 4mm 0; }
+  .flow div { flex: 1; background: var(--navy); color: #fff; border-radius: 2mm; padding: 3mm 2mm; text-align: center; font-size: 8.6pt; line-height: 1.3; }
+  .flow div b { display: block; color: var(--gold); font-size: 9.6pt; margin-bottom: 1mm; }
+  .flow span { align-self: center; color: var(--gold); font-weight: 700; font-size: 13pt; }
+  .star { display: grid; grid-template-columns: 1fr 1.2fr 1fr; grid-template-rows: auto auto; gap: 3mm; margin: 4mm 0; align-items: center; }
+  .star .d, .star .f { border-radius: 2mm; padding: 2.5mm 3mm; font-size: 8.6pt; line-height: 1.35; }
+  .star .d { background: var(--soft); border: 1px solid var(--line); }
+  .star .f { background: var(--deep); color: #fff; grid-row: 1 / span 2; grid-column: 2; }
+  .star b { color: var(--navy); font-size: 9.6pt; }
+  .star .f b { color: var(--gold); }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin: 3mm 0 4mm; }
+  .kpi { background: var(--deep); color: #fff; border-radius: 2mm; padding: 2.5mm 3mm; }
+  .kpi small { color: #b9c3dd; font-size: 8pt; display: block; }
+  .kpi strong { color: var(--gold); font-size: 13pt; }
+  ul { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  .toc li { margin-bottom: 1.6mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section class="page">
+  <div class="cover">
+    <div>
+      <div class="brand">OLIST</div>
+      <div class="sub">Inteligencia comercial</div>
+      <h1>Proyecto de Inteligencia de Negocio</h1>
+      <p class="lead">Informe de implementación paso a paso (CSV → ETL → Data Warehouse → Power BI) y explicación del dashboard de siete páginas.</p>
+    </div>
+    <table>
+      <tr><td>Dataset</td><td>Brazilian E-Commerce Public Dataset by Olist (Kaggle) · 2016–2018</td></tr>
+      <tr><td>Herramientas</td><td>SQL Server 2025 · SSMS 21 · Python 3.12 · Visual Studio 2026 (SSIS y Analysis Services) · Power BI Desktop</td></tr>
+      <tr><td>Fecha</td><td>6 de noviembre de 2026</td></tr>
+      <tr><td>Curso</td><td><span class="blank">&nbsp;</span></td></tr>
+      <tr><td>Integrantes</td><td><span class="blank">&nbsp;</span><br><span class="blank">&nbsp;</span><br><span class="blank">&nbsp;</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- INDICE + INTRO -->
+<section class="page">
+  <h2>Contenido</h2>
+  <ol class="toc">
+    <li>Objetivo y arquitectura de la solución</li>
+    <li>Implementación paso a paso, con capturas: los 9 CSV, la carga en SQL Server, la revisión en SSMS, el ETL en SSIS, el modelo Tabular y Power BI (pasos 0 a 9)</li>
+    <li>Explicación del informe: modelo de datos, medidas DAX y las 7 páginas del dashboard</li>
+    <li>Hallazgos, recomendaciones y limitaciones</li>
+  </ol>
+
+  <h2 style="margin-top:8mm">1. Objetivo y arquitectura</h2>
+  <p>El objetivo del proyecto es transformar los datos transaccionales del marketplace brasileño <b>Olist</b> en información para tomar decisiones de negocio: cuánto se vende, cómo evolucionan las ventas, qué categorías y regiones pesan más, cuánto cuesta la logística, qué tan satisfechos están los clientes y cómo se desempeñan los vendedores.</p>
+  <p>Para lograrlo construimos una solución de Inteligencia de Negocio clásica, con capas separadas:</p>
+
+  <div class="flow">
+    <div><b>Fuente</b>9 archivos CSV de Olist (carpeta <i>datos</i>)</div><span>›</span>
+    <div><b>Staging</b>OlistDB.dbo<br>datos originales</div><span>›</span>
+    <div><b>ETL Python</b>validación y limpieza<br>→ OlistDB.etl_python</div><span>›</span>
+    <div><b>Transformación</b>paquete SSIS<br>(Visual Studio)</div><span>›</span>
+    <div><b>Data Warehouse</b>OlistDW<br>modelo estrella</div><span>›</span>
+    <div><b>Consumo</b>Tabular (SSAS)<br>y Power BI</div>
+  </div>
+
+  <table class="t">
+    <tr><th>Base</th><th>Para qué sirve</th></tr>
+    <tr><td><b>OlistDB</b></td><td>Base de origen. Guarda los CSV tal como vienen (esquema <code>dbo</code>) y una copia validada y limpia por Python (esquema <code>etl_python</code>).</td></tr>
+    <tr><td><b>OlistDW</b></td><td>Data Warehouse optimizado para el análisis. Organiza los datos en un <b>modelo estrella</b>: una tabla de hechos (<code>Fact_Ventas</code>) y cuatro dimensiones (Cliente, Producto, Vendedor y Tiempo). Power BI lee solo de esta base.</td></tr>
+  </table>
+
+  <h3>Herramientas utilizadas</h3>
+  <table class="t">
+    <tr><th>Herramienta</th><th>Uso en el proyecto</th></tr>
+    <tr><td>SQL Server 2025 Developer (<code>localhost</code>)</td><td>Motor de base de datos para OlistDB y OlistDW (autenticación de Windows)</td></tr>
+    <tr><td>SQL Server Analysis Services 2025 (modo Tabular)</td><td>Servidor donde se desplegó y procesó el modelo <code>OlistTabular</code></td></tr>
+    <tr><td>Python 3.12 + pyodbc 5.3.0</td><td>Validación de los CSV, limpieza, carga y verificación (<code>reconstruir.py</code>, <code>etl.py</code>)</td></tr>
+    <tr><td>ODBC Driver 18 for SQL Server</td><td>Conexión de Python con SQL Server</td></tr>
+    <tr><td>Power BI Desktop (proyecto .pbip)</td><td>Modelo semántico, medidas DAX y dashboard de 7 páginas</td></tr>
+    <tr><td>SQL Server Management Studio 21</td><td>Revisión de las bases, tablas y consultas de control (paso 6)</td></tr>
+    <tr><td>Visual Studio Community 2026 + extensiones SSIS y Analysis Services</td><td>Ejecución del paquete ETL <code>ETL_OlistBI.dtsx</code> (paso 7) y modelo Tabular <code>OlistTabular</code> (paso 8)</td></tr>
+  </table>
+</section>
+
+<!-- PASO 0 -->
+<section class="page">
+  <h2>2. Implementación paso a paso</h2>
+  <p>Cada captura muestra el comando que ejecutamos y su resultado. Las salidas completas quedaron guardadas en <code>documentacion\logs\</code> dentro del proyecto.</p>
+
+  <h3 class="step"><span class="num">0</span> Revisión del proyecto y del servidor</h3>
+  <p>Antes de ejecutar nada, revisamos el contenido del paquete y las bases que ya existían en el servidor. En el servidor ya había <i>AdventureWorks2025</i>, <i>DataMartBI</i> y <i>DataMartCompras</i>, y ninguna se llamaba OlistDB u OlistDW. El instalador tiene dos protecciones: no crea una base si ya existe y solo recarga las bases que llevan su propia marca de seguridad (<code>dbo.OlistPaqueteInfo</code>). Por eso las bases anteriores no corrían riesgo. La captura se tomó al final y muestra que las bases previas siguen en el servidor y que OlistDB y OlistDW se crearon el 06/11/2026 a las 11:03.</p>
+  <div class="shot"><img src="capturas/paso0.png"></div>
+  <p class="cap">Figura 1. Contenido del paquete del proyecto y bases de datos del servidor SQL.</p>
+</section>
+
+<!-- CSV -->
+<section class="page">
+  <h3>Fuente de datos: los 9 archivos CSV</h3>
+  <p>La fuente es el <i>Brazilian E-Commerce Public Dataset by Olist</i> (Kaggle), con 9 archivos CSV en la carpeta <code>datos</code>. Suman <b>1.550.922 registros</b> de pedidos, ítems, pagos, reseñas, clientes, vendedores, productos, geolocalización y traducción de categorías. El conteo lee los archivos como CSV, así que los comentarios de reseñas que tienen saltos de línea cuentan como un solo registro.</p>
+  <div class="shot" style="max-width:150mm"><img src="capturas/csv.png"></div>
+  <p class="cap">Figura 2. Los 9 CSV de origen con su tamaño, número de registros y columnas.</p>
+  <table class="t">
+    <tr><th>Archivo</th><th>Contenido</th><th>Destino en el DW</th></tr>
+    <tr><td>olist_orders_dataset</td><td>Pedidos y sus fechas</td><td>Fact_Ventas / Dim_Tiempo</td></tr>
+    <tr><td>olist_order_items_dataset</td><td>Ítems de cada pedido, precio y flete</td><td>Fact_Ventas</td></tr>
+    <tr><td>olist_order_payments_dataset</td><td>Pagos de cada pedido</td><td>Fact_Ventas (valor_pago)</td></tr>
+    <tr><td>olist_order_reviews_dataset</td><td>Reseñas de 1 a 5 estrellas</td><td>Fact_Ventas (review_score)</td></tr>
+    <tr><td>olist_customers_dataset</td><td>Clientes, ciudad y estado</td><td>Dim_Cliente</td></tr>
+    <tr><td>olist_products_dataset + product_category_name_translation</td><td>Productos, categorías y su traducción al inglés</td><td>Dim_Producto</td></tr>
+    <tr><td>olist_sellers_dataset</td><td>Vendedores, ciudad y estado</td><td>Dim_Vendedor</td></tr>
+    <tr><td>olist_geolocation_dataset</td><td>Códigos postales y coordenadas</td><td>Solo en OlistDB (referencia)</td></tr>
+  </table>
+</section>
+
+<!-- PASO 1 -->
+<section class="page">
+  <h3 class="step"><span class="num">1</span> Entorno virtual de Python</h3>
+  <p>Creamos un entorno virtual aislado en <code>etl_python\.venv</code> para no alterar el Python del sistema e instalamos la única dependencia del ETL, <code>pyodbc</code>, el conector con SQL Server. El instructivo menciona Python 3.14, pero el código no exige una versión concreta, así que usamos la 3.12.10 que ya estaba instalada.</p>
+  <pre>py -3.12 -m venv .\etl_python\.venv
+.\etl_python\.venv\Scripts\python.exe -m pip install -r .\etl_python\requirements.txt</pre>
+  <div class="shot"><img src="capturas/paso1.png"></div>
+  <p class="cap">Figura 3. Versión de Python del entorno y paquetes instalados.</p>
+</section>
+
+<!-- PASO 2 -->
+<section class="page">
+  <h3 class="step"><span class="num">2</span> Configuración del proyecto</h3>
+  <p>El comando <code>configurar</code> apunta todas las conexiones del proyecto a nuestro servidor (<code>localhost</code>): la configuración del ETL (<code>config.json</code>), las tablas del modelo de Power BI, el paquete SSIS, el modelo Tabular y el cubo. Toma las plantillas de la carpeta <code>plantillas</code> y escribe los archivos que indica <code>mapa.json</code>.</p>
+  <div class="shot"><img src="capturas/paso2.png"></div>
+  <p class="cap">Figura 4. Configuración para localhost y lista de archivos de conexión ajustados.</p>
+</section>
+
+<!-- PASO 3 -->
+<section class="page">
+  <h3 class="step"><span class="num">3</span> Creación de bases y carga de los datos originales</h3>
+  <p>El comando <code>crear-bases</code> verifica los CSV, crea <b>OlistDB</b> y <b>OlistDW</b> con sus scripts (<code>sql\OlistDB.sql</code> y <code>sql\OlistDW.sql</code>) y carga los 9 archivos originales en <code>OlistDB.dbo</code>, en total más de 1,5 millones de filas. Tardó 1 minuto y 36 segundos. Abajo de la salida, una consulta en vivo confirma las filas de cada tabla.</p>
+  <div class="shot"><img src="capturas/paso3.png"></div>
+  <p class="cap">Figura 5. Creación de las bases y filas cargadas por tabla.</p>
+</section>
+
+<!-- PASO 4 -->
+<section class="page">
+  <h3 class="step"><span class="num">4</span> ETL hacia el Data Warehouse</h3>
+  <p>El comando <code>cargar</code> ejecuta el proceso ETL completo:</p>
+  <ul>
+    <li><b>Extracción y validación (Python):</b> lee los 9 CSV y revisa su estructura, nulos y duplicados.</li>
+    <li><b>Limpieza:</b> normaliza textos (ciudades, estados), elimina solo los duplicados exactos y convierte los importes a <code>decimal(18,2)</code> para no perder centavos. Los datos limpios quedan en <code>OlistDB.etl_python</code>.</li>
+    <li><b>Transformación y carga (SQL):</b> ejecuta en una sola transacción las <b>mismas cinco consultas del paquete SSIS</b> <code>ETL_OlistBI.dtsx</code> (<code>sql\consultas_ssis.json</code>) para poblar Dim_Cliente, Dim_Producto, Dim_Tiempo, Dim_Vendedor y Fact_Ventas.</li>
+  </ul>
+  <div class="shot"><img src="capturas/paso4.png"></div>
+  <p class="cap">Figura 6. Registro del ETL: validación y carga de cada tabla y resultado final.</p>
+</section>
+
+<section class="page">
+  <h3>Auditoría del ETL</h3>
+  <p>Cada ejecución genera un informe de auditoría en <code>etl_python\salidas\</code>. Registra las filas de entrada y salida, los duplicados eliminados, las filas rechazadas y las celdas normalizadas. El único caso con duplicados fue <i>geolocation</i>: se eliminaron 261.831 filas repetidas exactas. No hubo filas rechazadas y el archivo de incidencias quedó vacío.</p>
+  <div class="shot" style="max-width:150mm"><img src="capturas/auditoria_rec.png"></div>
+  <p class="cap">Figura 7. Informe de auditoría generado por el ETL (auditoria.html).</p>
+  <div class="box gold"><b>Dos rutas para el ETL.</b> El proyecto ofrece dos rutas equivalentes. Primero ejecutamos la ruta por consola, que usa exactamente las mismas consultas que el paquete <code>ETL_OlistBI.dtsx</code>. Después ejecutamos el paquete SSIS original en Visual Studio (paso 7) y llegamos a los mismos valores de control.</div>
+</section>
+
+<!-- PASO 5 -->
+<section class="page">
+  <h3 class="step"><span class="num">5</span> Verificación de la carga</h3>
+  <p>El comando <code>verificar</code> compara el Data Warehouse con los valores de control del proyecto. Todos coinciden:</p>
+  <table class="t">
+    <tr><th>Control</th><th class="n">Esperado</th><th class="n">Obtenido</th><th></th></tr>
+    <tr><td>Ítems vendidos</td><td class="n">112.650</td><td class="n">112.650</td><td class="ok">✔</td></tr>
+    <tr><td>Pedidos</td><td class="n">98.666</td><td class="n">98.666</td><td class="ok">✔</td></tr>
+    <tr><td>Ventas de productos</td><td class="n">R$ 13.591.643,70</td><td class="n">R$ 13.591.643,70</td><td class="ok">✔</td></tr>
+    <tr><td>Pares pedido/ítem duplicados</td><td class="n">0</td><td class="n">0</td><td class="ok">✔</td></tr>
+  </table>
+  <div class="shot"><img src="capturas/paso5.png"></div>
+  <p class="cap">Figura 8. Verificación en vivo, filas del modelo estrella y muestra de la tabla de hechos.</p>
+</section>
+
+<!-- PASO 6 SSMS -->
+<section class="page">
+  <h3 class="step"><span class="num">6</span> Revisión en SQL Server Management Studio (SSMS)</h3>
+  <p>En SSMS nos conectamos a <code>localhost</code> con autenticación de Windows. En el Explorador de objetos se ven las bases <b>OlistDB</b> y <b>OlistDW</b>, y dentro de OlistDW las tablas del modelo estrella: <code>Dim_Cliente</code>, <code>Dim_Producto</code>, <code>Dim_Tiempo</code>, <code>Dim_Vendedor</code> y <code>Fact_Ventas</code>. Ejecutamos tres consultas de revisión, guardadas en <code>documentacion\consultas_revision_SSMS.sql</code>:</p>
+  <ul>
+    <li>filas de cada tabla del DW;</li>
+    <li>valores de control: 112.650 ítems, 98.666 pedidos, R$ 13.591.643,70 en ventas y R$ 2.251.909,54 en flete;</li>
+    <li>ventas por año, uniendo la tabla de hechos con Dim_Tiempo: R$ 49.786 en 2016, R$ 6.155.807 en 2017 y R$ 7.386.051 en 2018.</li>
+  </ul>
+  <div class="shot"><img src="capturas/ssms_final.png"></div>
+  <p class="cap">Figura 9. SSMS: Explorador de objetos con OlistDB y OlistDW, y resultados de las consultas de control.</p>
+</section>
+
+<!-- PASO 7 SSIS -->
+<section class="page">
+  <h3 class="step"><span class="num">7</span> ETL en Visual Studio: paquete SSIS</h3>
+  <p>Abrimos <code>visual_studio\ETL_OlistBI\ETL_OlistBI.sln</code> en <b>Visual Studio Community 2026</b> con la extensión <i>SQL Server Integration Services Projects</i>. El flujo de control del paquete <code>ETL_OlistBI.dtsx</code> tiene 7 tareas en secuencia:</p>
+  <ol>
+    <li><b>Python – Preparar y cargar OlistDB:</b> tarea <i>Ejecutar proceso</i> que llama a <code>etl.py</code> para validar y limpiar los CSV y cargarlos en <code>OlistDB.etl_python</code>.</li>
+    <li><b>Limpiar OlistDW:</b> tarea <i>Ejecutar SQL</i> que vacía las tablas del DW para recargarlas.</li>
+    <li><b>Cargar Dim_Tiempo, Dim_Cliente, Dim_Producto y Dim_Vendedor:</b> tareas de <i>Flujo de datos</i> (origen OLE DB de OlistDB → destino OLE DB de OlistDW).</li>
+    <li><b>Cargar Fact_Ventas:</b> flujo de datos que une pedidos, ítems, pagos y reseñas con las claves de las dimensiones.</li>
+  </ol>
+  <p>Las conexiones son <code>localhost.OlistDB</code> y <code>localhost.OlistDW</code>, con el proveedor MSOLEDBSQL.</p>
+  <div class="shot"><img src="capturas/ssis_diseno.png"></div>
+  <p class="cap">Figura 10. Diseño del paquete SSIS: flujo de control y administradores de conexiones.</p>
+</section>
+
+<section class="page">
+  <h3>Ejecución del paquete SSIS</h3>
+  <p>Ejecutamos el paquete con <b>Iniciar (F5)</b>. Las 7 tareas terminaron con el <b>check verde</b> y Visual Studio mostró el mensaje <i>"La ejecución del paquete se completó correctamente"</i>.</p>
+  <div class="shot"><img src="capturas/ssis_ok.png"></div>
+  <p class="cap">Figura 11. Paquete SSIS ejecutado: todas las tareas en verde.</p>
+  <table class="t">
+    <tr><th>Control después de la carga SSIS</th><th class="n">Resultado</th><th></th></tr>
+    <tr><td>Ítems en Fact_Ventas</td><td class="n">112.650</td><td class="ok">✔</td></tr>
+    <tr><td>Pedidos distintos</td><td class="n">98.666</td><td class="ok">✔</td></tr>
+    <tr><td>Ventas de productos</td><td class="n">R$ 13.591.643,70</td><td class="ok">✔</td></tr>
+  </table>
+  <div class="box">La carga por SSIS da exactamente los mismos valores que la ruta por consola del paso 4. Así comprobamos que ambas rutas del ETL son equivalentes.</div>
+</section>
+
+<!-- PASO 8 TABULAR -->
+<section class="page">
+  <h3 class="step"><span class="num">8</span> Modelo Tabular (SQL Server Analysis Services)</h3>
+  <p>Abrimos <code>visual_studio\OlistTabular\OlistTabular.sln</code> en Visual Studio Community con la extensión <i>Microsoft Analysis Services Projects</i>. El modelo <code>Model.bim</code> toma como origen de datos el Data Warehouse <code>OlistDW</code>. Usamos el <b>área de trabajo integrada</b> de Visual Studio, que trae su propio motor Tabular, y ejecutamos <b>Modelo → Procesar todo</b>. Las 5 tablas se cargaron sin errores:</p>
+  <div class="shot" style="max-width:150mm"><img src="capturas/tabular_proceso.png"></div>
+  <p class="cap">Figura 12. Procesamiento del modelo Tabular: 5 de 5 tablas correctas (Fact_Ventas con 112.650 filas).</p>
+</section>
+
+<section class="page">
+  <h3>Diagrama y datos del modelo Tabular</h3>
+  <p>La vista de diagrama muestra el mismo <b>esquema estrella</b> del DW: <code>Fact_Ventas</code> en el centro, relacionada (muchos a uno) con Dim_Tiempo, Dim_Cliente, Dim_Producto y Dim_Vendedor. El modelo incluye además medidas DAX (por ejemplo <i>Total Ventas</i> y <i>Cantidad Pedidos</i>) y una jerarquía <i>Calendario</i> en Dim_Tiempo.</p>
+  <div class="shot" style="max-width:135mm"><img src="capturas/tabular_diagrama.png"></div>
+  <p class="cap">Figura 13. Vista de diagrama del modelo Tabular con sus relaciones.</p>
+  <div class="shot" style="max-width:135mm"><img src="capturas/tabular_datos.png"></div>
+  <p class="cap">Figura 14. Vista de datos: Fact_Ventas procesada con 112.650 registros.</p>
+</section>
+
+<section class="page">
+  <h3>Despliegue en el servidor Analysis Services</h3>
+  <p>Para publicar el modelo en un servidor real, agregamos a la instancia <code>MSSQLSERVER</code> la característica <b>SQL Server Analysis Services 2025 en modo Tabular</b>. La instalamos con el mismo medio en inglés que el motor (<code>SQLServer2025-x64-ENU-StdDev.iso</code>). Después ejecutamos <code>sql\Permisos-SSAS.sql</code>, que da a la cuenta del servicio (<code>NT SERVICE\MSSQLServerOLAPService</code>) permiso SELECT sobre las 5 tablas de OlistDW.</p>
+  <p>El modelo compilado por Visual Studio (<code>bin\Model.asdatabase</code>) se desplegó en <code>localhost</code> como base <b>OlistTabular</b> y se procesó completo (<i>Process Full</i>). Las consultas DAX al servidor dan los mismos valores de control que el Data Warehouse:</p>
+  <div class="shot"><img src="capturas/paso7.png"></div>
+  <p class="cap">Figura 15. Servicio Analysis Services en ejecución, despliegue y procesamiento del modelo, y consultas DAX al servidor.</p>
+  <div class="box gold"><b>Nota técnica:</b> el botón <i>Implementar</i> de Visual Studio falló con "error al conectarse al servidor". La causa es que las librerías cliente de la extensión (AMO 17.0.39) todavía no reconocen la edición nueva <i>Standard Developer</i> de SQL Server 2025. Por eso desplegamos el mismo <code>Model.asdatabase</code> con la librería AMO 17.0.25.218 que trae SQL Server 2025, mediante el script <code>visual_studio\OlistTabular\desplegar_tabular.ps1</code>. Power BI no depende del Tabular: lee directamente de OlistDW.</div>
+</section>
+
+<!-- PASO 9 -->
+<section class="page">
+  <h3 class="step"><span class="num">9</span> Dashboard en Power BI</h3>
+  <p>Abrimos <code>powerbi\Dashboard_Olist_Final.pbip</code> en Power BI Desktop y pulsamos <b>Inicio → Actualizar</b>. Power BI se conectó a <code>OlistDW</code> en <code>localhost</code> con autenticación de Windows y cargó las cinco tablas del modelo. En el panel <i>Datos</i> se ven las tablas Dim_Cliente, Dim_Producto, Dim_Tiempo, Dim_Vendedor y Fact_Ventas, y la tabla <i>_Medidas</i> con los cálculos DAX.</p>
+  <div class="shot"><img src="capturas/pbi_test.png"></div>
+  <p class="cap">Figura 16. Power BI Desktop con los datos ya actualizados desde OlistDW.</p>
+  <div class="box">Con esto quedó completo el flujo <b>9 CSV → Python → OlistDB → SSIS → OlistDW → Tabular y Power BI</b>. El proyecto del cubo multidimensional está incluido en el paquete, pero no lo usamos en esta presentación.</div>
+</section>
+
+<!-- MODELO -->
+<section class="page">
+  <h2>3. Explicación del informe</h2>
+  <h3>3.1 Modelo de datos: esquema estrella</h3>
+  <p>El Data Warehouse usa un <b>esquema estrella</b>. En el centro está la tabla de hechos con las métricas de cada ítem vendido, y a su alrededor las dimensiones que permiten analizar esas métricas por cliente, producto, vendedor y fecha. Cada fila de <code>Fact_Ventas</code> es un ítem de un pedido.</p>
+  <div class="star">
+    <div class="d"><b>Dim_Cliente</b> · 99.441<br>cliente_key, customer_id, customer_city, customer_state</div>
+    <div class="f"><b>Fact_Ventas</b> · 112.650 filas<br><br>Claves: tiempo_key, cliente_key, producto_key, vendedor_key<br>Degeneradas: order_id, order_item_id<br>Métricas: precio, flete, valor_pago, review_score</div>
+    <div class="d"><b>Dim_Producto</b> · 32.951<br>producto_key, product_id, categoria, categoria_en, peso_g, largo/alto/ancho_cm</div>
+    <div class="d"><b>Dim_Tiempo</b> · 774<br>tiempo_key, fecha, anio, mes, dia, trimestre, nombre_mes</div>
+    <div class="d"><b>Dim_Vendedor</b> · 3.095<br>vendedor_key, seller_id, seller_city, seller_state</div>
+  </div>
+
+  <h3>3.2 Medidas DAX principales</h3>
+  <p>El modelo de Power BI tiene más de 60 medidas en la tabla <i>_Medidas</i>. Estas son las más importantes:</p>
+  <table class="t">
+    <tr><th>Medida</th><th>Fórmula DAX (resumida)</th><th>Qué significa</th></tr>
+    <tr><td>Ventas Netas</td><td><code>SUM(Fact_Ventas[precio])</code></td><td>Venta de productos, sin flete</td></tr>
+    <tr><td>Pedidos</td><td><code>DISTINCTCOUNT(order_id)</code></td><td>Número de pedidos distintos</td></tr>
+    <tr><td>Ticket Promedio</td><td><code>DIVIDE([Ventas Netas],[Pedidos])</code></td><td>Gasto medio por pedido</td></tr>
+    <tr><td>Flete % de Ventas</td><td><code>DIVIDE([Flete Total],[Ventas Netas])</code></td><td>Peso del costo logístico</td></tr>
+    <tr><td>% Satisfacción</td><td>pedidos con 4–5★ / pedidos con reseña</td><td>Clientes satisfechos</td></tr>
+    <tr><td>Promedio Móvil 3M</td><td>promedio de los últimos 3 meses</td><td>Suaviza la tendencia</td></tr>
+    <tr><td>Crecimiento YoY %</td><td><code>SAMEPERIODLASTYEAR</code></td><td>Variación frente al año anterior</td></tr>
+    <tr><td>% Acumulado Pareto / Clase ABC</td><td><code>RANKX</code> + acumulado</td><td>A ≤80 %, B ≤95 %, C &gt;95 % de las ventas</td></tr>
+    <tr><td>% Ventas Mismo Estado</td><td>cliente y vendedor del mismo estado</td><td>Ventas locales</td></tr>
+    <tr><td>Hallazgo / Recomendación …</td><td>textos dinámicos con <code>FORMAT</code></td><td>Conclusiones que cambian según los filtros</td></tr>
+  </table>
+  <div class="box">Todas las páginas comparten un panel <b>EXPLORAR</b> con segmentadores de Año, Trimestre, Mes, Estado del cliente y Categoría, sincronizados entre páginas. Los botones superiores permiten navegar entre las 7 páginas.</div>
+</section>
+
+<!-- PAGINA 1 -->
+<section class="page">
+  <h3>3.3 Página 1 · Resumen ejecutivo</h3>
+  <p>Es la vista general para la gerencia, con los cuatro indicadores clave del negocio en todo el periodo:</p>
+  <div class="kpis">
+    <div class="kpi"><small>Ventas de productos</small><strong>R$ 13,6 mill.</strong></div>
+    <div class="kpi"><small>Pedidos</small><strong>98.666</strong></div>
+    <div class="kpi"><small>Ticket medio</small><strong>R$ 138</strong></div>
+    <div class="kpi"><small>Satisfacción 4–5★</small><strong>77,5 %</strong></div>
+  </div>
+  <div class="shot"><img src="capturas/pbi_1_resumen.png"></div>
+  <p class="cap">Figura 17. Página Resumen ejecutivo.</p>
+  <ul>
+    <li><b>Evolución de las ventas:</b> crecimiento sostenido desde fines de 2016 hasta un pico en noviembre de 2017 (Black Friday), luego una meseta cercana a R$ 1 millón mensual en 2018. La caída de septiembre de 2018 no es una baja real: el dataset tiene muy pocos registros en ese cierre.</li>
+    <li><b>Categorías con más ventas:</b> health_beauty, watches_gifts, bed_bath_table, sports_leisure y computers_accessories.</li>
+    <li><b>Estados con más ventas:</b> São Paulo (SP) lidera con gran diferencia, seguido de RJ y MG.</li>
+  </ul>
+</section>
+
+<!-- PAGINA 2 -->
+<section class="page">
+  <h3>Página 2 · Tendencia y estacionalidad</h3>
+  <p>Analiza el comportamiento de las ventas en el tiempo.</p>
+  <div class="shot"><img src="capturas/pbi_2_tendencias.png"></div>
+  <p class="cap">Figura 18. Página Tendencia y estacionalidad.</p>
+  <ul>
+    <li><b>Tarjetas:</b> el mejor mes de la selección (≈ R$ 1 millón) y la venta diaria media (≈ R$ 18 mil).</li>
+    <li><b>Ventas y promedio móvil (3 meses):</b> la línea punteada suaviza los picos y confirma la tendencia de crecimiento.</li>
+    <li><b>Ventas por trimestre y año:</b> compara 2016, 2017 y 2018 en cada trimestre. 2018 supera a 2017 en los trimestres 1 y 2.</li>
+    <li><b>Calendario de ventas:</b> matriz año × mes con las ventas y su variación porcentual frente al mes anterior.</li>
+    <li>La nota de la página aclara que la base comparable es enero 2017 – agosto 2018.</li>
+  </ul>
+</section>
+
+<!-- PAGINA 3 -->
+<section class="page">
+  <h3>Página 3 · Productos y categorías</h3>
+  <p>Identifica qué categorías generan el valor del negocio.</p>
+  <div class="shot"><img src="capturas/pbi_3_productos.png"></div>
+  <p class="cap">Figura 19. Página Productos y categorías.</p>
+  <ul>
+    <li><b>Tarjetas:</b> 112.650 ítems vendidos de unos 33 mil productos distintos, con un precio medio de R$ 121 por ítem.</li>
+    <li><b>Clasificación ABC:</b> health_beauty (9,3 %), watches_gifts (8,9 %), bed_bath_table (7,6 %) y sports_leisure (7,3 %) encabezan la clase A.</li>
+    <li><b>Pareto de categorías:</b> barras de ventas y curva acumulada. Pocas categorías concentran la mayor parte de las ventas.</li>
+    <li><b>Precio y volumen:</b> gráfico de dispersión de ítems vendidos frente al precio medio de cada categoría.</li>
+    <li><b>Participación en ventas:</b> mapa de árbol con el peso relativo de cada categoría.</li>
+  </ul>
+</section>
+
+<!-- PAGINA 4 -->
+<section class="page">
+  <h3>Página 4 · Geografía y logística</h3>
+  <p>Muestra dónde están los clientes y cuánto cuesta llevarles los productos.</p>
+  <div class="kpis" style="grid-template-columns: repeat(3,1fr)">
+    <div class="kpi"><small>Ventas dentro del mismo estado</small><strong>31,3 %</strong></div>
+    <div class="kpi"><small>Flete medio por pedido</small><strong>R$ 23</strong></div>
+    <div class="kpi"><small>Flete sobre ventas</small><strong>16,6 %</strong></div>
+  </div>
+  <div class="shot"><img src="capturas/pbi_4_geografia.png"></div>
+  <p class="cap">Figura 20. Página Geografía y logística.</p>
+  <ul>
+    <li><b>Ventas por estado y mes</b> y <b>por estado/ciudad:</b> SP concentra la demanda, seguido de RJ y MG.</li>
+    <li><b>Peso del flete por estado:</b> en estados alejados del sudeste, como MA, RO, AM y PI, el flete llega a ≈ 25 % del valor de la venta, frente al 16,6 % promedio.</li>
+    <li><b>Origen y destino:</b> matriz con el estado del vendedor en las filas y el del cliente en las columnas. Solo el 31,3 % de las ventas se queda dentro del mismo estado.</li>
+  </ul>
+</section>
+
+<!-- PAGINA 5 -->
+<section class="page">
+  <h3>Página 5 · Satisfacción del cliente</h3>
+  <p>Mide la experiencia de compra a partir de las reseñas (1 a 5 estrellas).</p>
+  <div class="kpis">
+    <div class="kpi"><small>Reseña media</small><strong>4,10 / 5</strong></div>
+    <div class="kpi"><small>Satisfechos 4–5★</small><strong>77,5 %</strong></div>
+    <div class="kpi"><small>Insatisfechos 1–2★</small><strong>14,2 %</strong></div>
+    <div class="kpi"><small>Pedidos con reseña</small><strong>99,2 %</strong></div>
+  </div>
+  <div class="shot"><img src="capturas/pbi_5_satisfaccion.png"></div>
+  <p class="cap">Figura 21. Página Satisfacción del cliente.</p>
+  <ul>
+    <li><b>Composición de reseñas:</b> 77,5 % satisfechos, 8,3 % neutrales (3★) y 14,2 % insatisfechos.</li>
+    <li><b>Pedidos por estrella:</b> la mayoría de los pedidos recibe 5 estrellas.</li>
+    <li><b>Menor satisfacción (≥ 200 pedidos):</b> office_furniture, home_confort, audio, fixed_telephony y bed_bath_table son las categorías peor valoradas.</li>
+    <li><b>Flete y satisfacción:</b> los estados con mayor peso del flete (por ejemplo MA y RR) tienden a tener una reseña media más baja.</li>
+    <li><b>Explorar insatisfacción:</b> árbol de descomposición para profundizar en los pedidos insatisfechos.</li>
+  </ul>
+</section>
+
+<!-- PAGINA 6 -->
+<section class="page">
+  <h3>Página 6 · Desempeño de vendedores</h3>
+  <p>Evalúa a los vendedores del marketplace.</p>
+  <div class="kpis" style="grid-template-columns: repeat(3,1fr)">
+    <div class="kpi"><small>Vendedores activos</small><strong>3.095</strong></div>
+    <div class="kpi"><small>Venta media por vendedor</small><strong>R$ 4.391</strong></div>
+    <div class="kpi"><small>Ventas de los 10 líderes</small><strong>13,1 %</strong></div>
+  </div>
+  <div class="shot"><img src="capturas/pbi_6_vendedores.png"></div>
+  <p class="cap">Figura 22. Página Desempeño de vendedores.</p>
+  <ul>
+    <li><b>Vendedores con más ventas:</b> ranking con ciudad y estado de cada vendedor.</li>
+    <li><b>Ventas y calidad (≥ 10 pedidos):</b> cruza las ventas de cada vendedor con su reseña promedio. La línea punteada marca el promedio general (4,11). Los vendedores con más ventas se mantienen cerca de ese promedio, y las reseñas bajas se concentran en vendedores pequeños.</li>
+    <li><b>Dónde están los vendedores:</b> la gran mayoría está en SP, seguido de PR y MG.</li>
+    <li>Los 10 mayores vendedores concentran solo el 13,1 % de las ventas, así que el marketplace no depende de unos pocos vendedores.</li>
+  </ul>
+</section>
+
+<!-- PAGINA 7 -->
+<section class="page">
+  <h3>Página 7 · Hallazgos y recomendaciones</h3>
+  <p>Resume las conclusiones del análisis. Los textos se calculan con medidas DAX, así que se actualizan con los filtros.</p>
+  <div class="shot"><img src="capturas/pbi_7_hallazgos.png"></div>
+  <p class="cap">Figura 23. Página Hallazgos y recomendaciones.</p>
+</section>
+
+<section class="page">
+  <h2>4. Hallazgos, recomendaciones y limitaciones</h2>
+  <h3>Hallazgos</h3>
+  <table class="t">
+    <tr><th>Tema</th><th class="n">Cifra</th><th>Interpretación</th></tr>
+    <tr><td>Crecimiento comparable</td><td class="n"><b>+137 %</b></td><td>Las ventas de enero–agosto de 2018 superan en 137 % a las del mismo periodo de 2017.</td></tr>
+    <tr><td>Dependencia de São Paulo</td><td class="n"><b>38 %</b></td><td>SP concentra el 38 % de las ventas nacionales, una fuerte concentración geográfica.</td></tr>
+    <tr><td>Experiencia de compra</td><td class="n"><b>78 %</b></td><td>El 78 % de los pedidos con reseña recibe 4–5 estrellas.</td></tr>
+    <tr><td>Concentración de categorías</td><td class="n"><b>79,6 %</b></td><td>17 de 72 categorías (clase A) generan el 79,6 % de las ventas (principio de Pareto).</td></tr>
+  </table>
+
+  <h3>Recomendaciones</h3>
+  <div class="box gold"><b>1. Diversificar mercados.</b> SP aporta el 38 % de las ventas. Conviene probar campañas en otros estados para reducir esa dependencia, teniendo en cuenta que el flete es más caro en el norte y el nordeste.</div>
+  <div class="box gold"><b>2. Mejorar el servicio.</b> office_furniture tiene la satisfacción más baja entre las categorías con al menos 200 pedidos (63 %). Hay que revisar sus reseñas y su servicio, investigar las causas y medir la mejora.</div>
+  <div class="box gold"><b>3. Priorizar categorías.</b> Asegurar la disponibilidad de las 17 categorías de clase A, que aportan el 79,6 % de las ventas, y contrastarlo con datos de stock antes de decidir.</div>
+
+  <h3>Limitaciones</h3>
+  <ul>
+    <li>Los importes son ventas de productos sin flete. El flete se analiza por separado.</li>
+    <li>El inicio (2016) y el cierre (septiembre 2018) del dataset tienen pocos registros. Por eso las comparaciones usan enero 2017 – agosto 2018.</li>
+    <li>No hay datos de stock, recompra, devoluciones ni puntualidad de entrega.</li>
+    <li>Los patrones observados, como la relación entre flete y satisfacción, son correlaciones y no prueban causalidad.</li>
+  </ul>
+
+  <h3>Conclusión</h3>
+  <p>Implementamos de punta a punta una solución de Inteligencia de Negocio. Integramos y validamos 9 fuentes CSV con un proceso ETL en Python y SSIS, y construimos un Data Warehouse con esquema estrella en SQL Server, que revisamos en SSMS. Lo verificamos contra valores de control, todos con coincidencia exacta. Sobre él construimos un modelo Tabular, desplegado en un servidor SQL Server Analysis Services, y un dashboard interactivo de siete páginas en Power BI. Con él Olist puede seguir sus ventas, detectar la concentración en SP y en pocas categorías, controlar el costo logístico por región y vigilar la satisfacción de sus clientes y el desempeño de sus vendedores.</p>
+</section>
+
+</body>
+</html>

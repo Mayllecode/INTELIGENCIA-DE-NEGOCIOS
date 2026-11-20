@@ -1,0 +1,11 @@
+OLIST - PAQUETE PARA EL EQUIPO
+
+1. Extrae todo el ZIP a una carpeta local de Windows.
+2. Abre EMPIEZA_AQUI.md con Bloc de notas o cualquier editor de texto.
+3. Para ver el dashboard de siete paginas, abre en Power BI Desktop:
+   powerbi\Dashboard_Olist_Final.pbip
+   Conserva juntas las carpetas .Report y .SemanticModel.
+
+El instructivo explica como reconstruir OlistDB y OlistDW desde los CSV,
+como ejecutar el ETL con o sin Visual Studio, y como abrir los proyectos
+Tabular y Cubo. Usa tu propia instancia SQL; no hace falta una unidad D:.

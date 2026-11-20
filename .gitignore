@@ -1,0 +1,15 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+
+# Power BI
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
