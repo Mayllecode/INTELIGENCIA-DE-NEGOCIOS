@@ -1,0 +1,47 @@
+table Mineria_Metricas
+	lineageTag: 0e3c03dd-54c6-43d5-8418-bfee6dc24a67
+
+	measure 'Accuracy Random Forest' = CALCULATE(MAX(Mineria_Metricas[valor]), Mineria_Metricas[modelo] = "Random Forest", Mineria_Metricas[metrica] = "Accuracy")
+		formatString: 0.0%
+		lineageTag: a66673bf-4f6e-40ea-8f8e-794af1931b85
+
+	measure 'ROC-AUC Random Forest' = CALCULATE(MAX(Mineria_Metricas[valor]), Mineria_Metricas[modelo] = "Random Forest", Mineria_Metricas[metrica] = "ROC-AUC")
+		formatString: 0.00
+		lineageTag: 051f7134-58e2-46b3-9da1-41752920c58c
+
+	column modelo
+		dataType: string
+		lineageTag: e1f62d58-46fa-48c6-89cc-ffa164c3ce03
+		summarizeBy: none
+		sourceColumn: modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column metrica
+		dataType: string
+		lineageTag: 30021d8b-b978-412c-a351-ee5a2aabc56b
+		summarizeBy: none
+		sourceColumn: metrica
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor
+		dataType: double
+		formatString: 0.000
+		lineageTag: bf25c473-40c5-4bf9-8688-c209e87e9007
+		summarizeBy: none
+		sourceColumn: valor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Mineria_Metricas = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("__OLIST_SERVER__", "OlistDW"),
+				    t = Source{[Schema="dbo",Item="Mineria_Metricas"]}[Data]
+				in
+				    t
+
+	annotation PBI_ResultType = Table
+

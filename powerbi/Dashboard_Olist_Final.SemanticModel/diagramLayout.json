@@ -84,6 +84,58 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1086.3520310395072,
+            "y": 312.18290045076094
+          },
+          "nodeIndex": "Mineria_Metricas",
+          "nodeLineageTag": "0e3c03dd-54c6-43d5-8418-bfee6dc24a67",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1370.3520310395072,
+            "y": 300.18290045076094
+          },
+          "nodeIndex": "Mineria_Reglas",
+          "nodeLineageTag": "0f2749c9-93be-4f8f-b6ea-dfb630faa55f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1654.3520310395072,
+            "y": 262.18290045076094
+          },
+          "nodeIndex": "Mineria_RiesgoPedido",
+          "nodeLineageTag": "8d147489-3a53-4155-94f3-160eb049b77b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1938.3520310395072,
+            "y": 264.18290045076094
+          },
+          "nodeIndex": "Mineria_SegmentoCliente",
+          "nodeLineageTag": "805a7e1c-0a78-4392-97ab-59049fca7ca8",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Todas las tablas",

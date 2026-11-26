@@ -1,0 +1,124 @@
+table Mineria_RiesgoPedido
+	lineageTag: 8d147489-3a53-4155-94f3-160eb049b77b
+
+	measure 'Pedidos analizados' = COUNTROWS(Mineria_RiesgoPedido)
+		formatString: #,0
+		lineageTag: 07b0d9af-d6d2-492c-bc56-2d6479e7745f
+
+	measure '% Mala reseña real' = AVERAGE(Mineria_RiesgoPedido[mala_resena])
+		formatString: 0.0%
+		lineageTag: 2cdeae76-cd31-4b59-8ff3-6fd2dc7a76d7
+
+	measure 'Pedidos riesgo alto' = CALCULATE(COUNTROWS(Mineria_RiesgoPedido), Mineria_RiesgoPedido[riesgo] = "Alto")
+		formatString: #,0
+		lineageTag: 266e3ec8-0a64-4a2b-aa08-b92e5c8aa715
+
+	column order_id
+		dataType: string
+		lineageTag: 4662b8bb-2634-4154-bd34-0fd6f0f387dc
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: 18f37212-a893-49dd-8d7b-5289d71d052b
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_entrega
+		dataType: int64
+		formatString: 0
+		lineageTag: a6c71d76-e6f5-4808-a474-5b6918e43045
+		summarizeBy: none
+		sourceColumn: dias_entrega
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_retraso
+		dataType: int64
+		formatString: 0
+		lineageTag: d1154947-b991-4d36-a3d2-7493f112f029
+		summarizeBy: none
+		sourceColumn: dias_retraso
+
+		annotation SummarizationSetBy = Automatic
+
+	column llego_tarde
+		dataType: int64
+		formatString: 0
+		lineageTag: 87dd8f8a-332f-4416-8a98-b4860d806227
+		summarizeBy: none
+		sourceColumn: llego_tarde
+
+		annotation SummarizationSetBy = Automatic
+
+	column flete_pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 2bee53dd-b07c-4975-8c36-dcb0dd3e7bab
+		summarizeBy: none
+		sourceColumn: flete_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column review
+		dataType: int64
+		formatString: 0
+		lineageTag: cf0cf516-7e31-4aa7-8781-bf9560f83255
+		summarizeBy: none
+		sourceColumn: review
+
+		annotation SummarizationSetBy = Automatic
+
+	column mala_resena
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a5b7979-9452-4b6e-ad58-8ae7c9589c1f
+		summarizeBy: none
+		sourceColumn: mala_resena
+
+		annotation SummarizationSetBy = Automatic
+
+	column prob_mala_resena
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 39c02184-dffe-431a-8f17-3e19273f7d3d
+		summarizeBy: none
+		sourceColumn: prob_mala_resena
+
+		annotation SummarizationSetBy = Automatic
+
+	column riesgo
+		dataType: string
+		lineageTag: a77860f7-9394-4e0a-bd91-5e7162c90557
+		summarizeBy: none
+		sourceColumn: riesgo
+		sortByColumn: orden_riesgo
+
+		annotation SummarizationSetBy = Automatic
+
+	column orden_riesgo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 54e84320-39ae-453b-b1ad-42b4bbfa651b
+		summarizeBy: none
+		sourceColumn: orden_riesgo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Mineria_RiesgoPedido = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "OlistDW"),
+				    t = Source{[Schema="dbo",Item="Mineria_RiesgoPedido"]}[Data]
+				in
+				    t
+
+	annotation PBI_ResultType = Table
+

@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["Dim_Cliente","Dim_Producto","Dim_Tiempo","Fact_Ventas","Dim_Vendedor","_Medidas"]
+annotation PBI_QueryOrder = ["Dim_Cliente","Dim_Producto","Dim_Tiempo","Fact_Ventas","Dim_Vendedor","_Medidas","Mineria_RiesgoPedido","Mineria_SegmentoCliente","Mineria_Reglas","Mineria_Metricas"]
 
 annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode","MCP-PBIModeling"]
 
@@ -19,6 +19,10 @@ ref table Dim_Tiempo
 ref table Fact_Ventas
 ref table Dim_Vendedor
 ref table _Medidas
+ref table Mineria_Metricas
+ref table Mineria_Reglas
+ref table Mineria_SegmentoCliente
+ref table Mineria_RiesgoPedido
 
 ref cultureInfo es-PE
 

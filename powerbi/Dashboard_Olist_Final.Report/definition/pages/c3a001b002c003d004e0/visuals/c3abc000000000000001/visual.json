@@ -122,7 +122,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9D9D9'"
+                      "Value": "'#E3E7EC'"
                     }
                   }
                 }
@@ -140,7 +140,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9D9D9'"
+                      "Value": "'#E3E7EC'"
                     }
                   }
                 }
@@ -229,7 +229,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#000000'"
+                      "Value": "'#1F2A37'"
                     }
                   }
                 }
@@ -240,7 +240,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F2F2F2'"
+                      "Value": "'#F4F6F8'"
                     }
                   }
                 }
@@ -271,7 +271,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'#5B6675'"
                     }
                   }
                 }
@@ -282,7 +282,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F2F2F2'"
+                      "Value": "'#F4F6F8'"
                     }
                   }
                 }
@@ -327,7 +327,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#000000'"
+                      "Value": "'#1F2A37'"
                     }
                   }
                 }
@@ -338,7 +338,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#000000'"
+                      "Value": "'#1F2A37'"
                     }
                   }
                 }
@@ -360,7 +360,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F2F2F2'"
+                      "Value": "'#F4F6F8'"
                     }
                   }
                 }
@@ -406,7 +406,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#262626'"
+                              "Value": "'#3E7C5E'"
                             }
                           }
                         },
@@ -433,7 +433,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#7F7F7F'"
+                              "Value": "'#C49A3A'"
                             }
                           }
                         },
@@ -460,7 +460,7 @@
                           },
                           "Value": {
                             "Literal": {
-                              "Value": "'#595959'"
+                              "Value": "'#5B6675'"
                             }
                           }
                         }
@@ -521,7 +521,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#000000'"
+                      "Value": "'#1F2A37'"
                     }
                   }
                 }
@@ -614,7 +614,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'#5B6675'"
                     }
                   }
                 }
@@ -670,7 +670,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#595959'"
+                      "Value": "'#5B6675'"
                     }
                   }
                 }

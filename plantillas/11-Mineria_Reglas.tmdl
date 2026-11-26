@@ -1,0 +1,65 @@
+table Mineria_Reglas
+	lineageTag: 0f2749c9-93be-4f8f-b6ea-dfb630faa55f
+
+	column tipo
+		dataType: string
+		lineageTag: e4570926-3975-42a9-beac-8464ff885ecc
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column antecedente
+		dataType: string
+		lineageTag: 5616e22f-c40b-470a-bf1b-f57f2f855fe2
+		summarizeBy: none
+		sourceColumn: antecedente
+
+		annotation SummarizationSetBy = Automatic
+
+	column consecuente
+		dataType: string
+		lineageTag: 2e489b51-bd15-42ca-9dd4-ea998c9310f1
+		summarizeBy: none
+		sourceColumn: consecuente
+
+		annotation SummarizationSetBy = Automatic
+
+	column soporte
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a4fde405-afb8-4e43-ac88-679697e40c0a
+		summarizeBy: none
+		sourceColumn: soporte
+
+		annotation SummarizationSetBy = Automatic
+
+	column confianza
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 2a78e1ba-cbf8-4cb1-9058-71872269ebb2
+		summarizeBy: none
+		sourceColumn: confianza
+
+		annotation SummarizationSetBy = Automatic
+
+	column lift
+		dataType: double
+		formatString: 0.00
+		lineageTag: 3aaf774a-495f-46c3-ad46-2f1fee595557
+		summarizeBy: none
+		sourceColumn: lift
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Mineria_Reglas = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("__OLIST_SERVER__", "OlistDW"),
+				    t = Source{[Schema="dbo",Item="Mineria_Reglas"]}[Data]
+				in
+				    t
+
+	annotation PBI_ResultType = Table
+

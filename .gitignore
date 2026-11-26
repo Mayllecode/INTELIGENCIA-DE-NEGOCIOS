@@ -13,3 +13,7 @@ obj/
 # Power BI
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Reporting Services (archivos locales de Visual Studio)
+*.rsuser
+*.rdl.data

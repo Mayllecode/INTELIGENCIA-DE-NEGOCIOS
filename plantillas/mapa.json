@@ -7,5 +7,10 @@
   "powerbi/Dashboard_Olist_Final.SemanticModel/definition/tables/Dim_Producto.tmdl": "05-Dim_Producto.tmdl",
   "powerbi/Dashboard_Olist_Final.SemanticModel/definition/tables/Dim_Tiempo.tmdl": "06-Dim_Tiempo.tmdl",
   "powerbi/Dashboard_Olist_Final.SemanticModel/definition/tables/Dim_Vendedor.tmdl": "07-Dim_Vendedor.tmdl",
-  "powerbi/Dashboard_Olist_Final.SemanticModel/definition/tables/Fact_Ventas.tmdl": "08-Fact_Ventas.tmdl"
+  "powerbi/Dashboard_Olist_Final.SemanticModel/definition/tables/Fact_Ventas.tmdl": "08-Fact_Ventas.tmdl",
+  "powerbi/Dashboard_Olist_Final.SemanticModel/definition/tables/Mineria_RiesgoPedido.tmdl": "09-Mineria_RiesgoPedido.tmdl",
+  "powerbi/Dashboard_Olist_Final.SemanticModel/definition/tables/Mineria_SegmentoCliente.tmdl": "10-Mineria_SegmentoCliente.tmdl",
+  "powerbi/Dashboard_Olist_Final.SemanticModel/definition/tables/Mineria_Reglas.tmdl": "11-Mineria_Reglas.tmdl",
+  "powerbi/Dashboard_Olist_Final.SemanticModel/definition/tables/Mineria_Metricas.tmdl": "12-Mineria_Metricas.tmdl",
+  "visual_studio/OlistReportes/OlistReportes/DS_OlistDW.rds": "13-DS_OlistDW.rds"
 }

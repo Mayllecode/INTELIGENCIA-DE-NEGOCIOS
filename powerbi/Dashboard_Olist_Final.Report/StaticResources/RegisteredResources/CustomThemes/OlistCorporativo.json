@@ -1,0 +1,141 @@
+{
+  "name": "Olist Corporativo",
+  "dataColors": [
+    "#2E5C8A",
+    "#C98A3D",
+    "#5E9C8F",
+    "#7D6B91",
+    "#8C96A3",
+    "#3E6E5C",
+    "#B0704A",
+    "#4F6D8F",
+    "#7795B3",
+    "#DCB381",
+    "#96BFB6",
+    "#AA9FB8",
+    "#B4BBC3",
+    "#82A195",
+    "#CCA289",
+    "#8DA0B6",
+    "#ABBED0",
+    "#E9D0B1",
+    "#BFD7D2",
+    "#CBC4D3",
+    "#D1D5DA",
+    "#B2C5BE",
+    "#DFC6B7",
+    "#B9C5D2",
+    "#224568",
+    "#97682E",
+    "#46756B",
+    "#5E506D",
+    "#69707A",
+    "#2E5245",
+    "#845438",
+    "#3B526B",
+    "#587DA1",
+    "#D4A164",
+    "#7EB0A5",
+    "#9789A7",
+    "#A3ABB5",
+    "#658B7D",
+    "#C08D6E",
+    "#728AA5",
+    "#92AAC2",
+    "#E3C29A",
+    "#ABCCC5",
+    "#BBB2C6",
+    "#C3C8CF",
+    "#9BB4AA",
+    "#D6B5A1",
+    "#A3B3C5",
+    "#C4D1DE",
+    "#F0DEC9",
+    "#D2E3E0",
+    "#DBD6E0",
+    "#DFE2E5",
+    "#C9D6D1",
+    "#E9D7CC",
+    "#CED6E0",
+    "#285179",
+    "#B17936",
+    "#53897E",
+    "#6E5E80",
+    "#7B848F",
+    "#376151",
+    "#9B6341",
+    "#46607E"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F2A37",
+  "tableAccent": "#2E5C8A",
+  "good": "#3E7C5E",
+  "neutral": "#C49A3A",
+  "bad": "#A9493A",
+  "maximum": "#2E5C8A",
+  "center": "#9DB9D5",
+  "minimum": "#EEF3F8",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 30,
+      "color": "#1F2A37"
+    },
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 20,
+      "color": "#1F2A37"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 14,
+      "color": "#1F2A37"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 14,
+      "color": "#5B6675"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#1F2A37"
+              }
+            },
+            "fontFamily": "Segoe UI",
+            "fontSize": 20
+          }
+        ],
+        "visualHeader": [
+          {
+            "foreground": {
+              "solid": {
+                "color": "#5B6675"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

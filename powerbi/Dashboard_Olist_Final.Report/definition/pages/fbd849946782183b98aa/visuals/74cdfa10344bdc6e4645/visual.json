@@ -4,7 +4,7 @@
   "position": {
     "x": 250,
     "y": 74,
-    "width": 178,
+    "width": 156,
     "height": 44,
     "z": 1000,
     "tabOrder": 6
@@ -157,7 +157,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#000000'"
+                      "Value": "'#1F3A5F'"
                     }
                   }
                 }
@@ -175,7 +175,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#000000'"
+                      "Value": "'#1F3A5F'"
                     }
                   }
                 }

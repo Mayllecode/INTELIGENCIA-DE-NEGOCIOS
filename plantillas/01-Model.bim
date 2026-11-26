@@ -385,8 +385,9 @@
         ],
         "measures": [
           {
-            "name": "Total Ventas",
-            "expression": "SUM(Fact_Ventas[valor_pago])"
+            "name": "Total Pagado",
+            "expression": "SUMX(VALUES(Fact_Ventas[order_id]), CALCULATE(MAX(Fact_Ventas[valor_pago])))",
+            "description": "Pago total de los pedidos (incluye flete), contando cada pedido una sola vez. valor_pago se repite en cada ítem del pedido."
           },
           {
             "name": "Cantidad Pedidos",

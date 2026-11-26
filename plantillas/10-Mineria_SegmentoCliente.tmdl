@@ -1,0 +1,77 @@
+table Mineria_SegmentoCliente
+	lineageTag: 805a7e1c-0a78-4392-97ab-59049fca7ca8
+
+	measure Clientes = COUNTROWS(Mineria_SegmentoCliente)
+		formatString: #,0
+		lineageTag: 76809bb5-7656-4ccf-bcf8-1550ac021134
+
+	measure '% Clientes recurrentes' = DIVIDE(CALCULATE(COUNTROWS(Mineria_SegmentoCliente), Mineria_SegmentoCliente[segmento] = "Recurrentes"), COUNTROWS(Mineria_SegmentoCliente))
+		formatString: 0.0%
+		lineageTag: 1d47d93e-1383-4e28-bb44-b354230e4db4
+
+	measure 'Gasto medio por cliente' = AVERAGE(Mineria_SegmentoCliente[monto])
+		formatString: "R$" #,0
+		lineageTag: 937091ad-cddd-4bcc-a060-f54fc39dd922
+
+	column cliente
+		dataType: string
+		lineageTag: 2e8d629f-72d6-4730-a411-5320054c7989
+		summarizeBy: none
+		sourceColumn: cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: b5257f53-9b88-4934-8ba4-ebc490408fab
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column recencia
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f089ad5-0d49-4589-ab8b-1ce34b26d88e
+		summarizeBy: none
+		sourceColumn: recencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column frecuencia
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a6ae4f1-b2f5-420d-92c8-0fe9394cd11d
+		summarizeBy: none
+		sourceColumn: frecuencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column monto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 170393a0-2c10-4364-8d65-00b6bff405a6
+		summarizeBy: none
+		sourceColumn: monto
+
+		annotation SummarizationSetBy = Automatic
+
+	column segmento
+		dataType: string
+		lineageTag: 7cb62f0b-2e57-461e-b5b4-727d36bed565
+		summarizeBy: none
+		sourceColumn: segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Mineria_SegmentoCliente = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("__OLIST_SERVER__", "OlistDW"),
+				    t = Source{[Schema="dbo",Item="Mineria_SegmentoCliente"]}[Data]
+				in
+				    t
+
+	annotation PBI_ResultType = Table
+

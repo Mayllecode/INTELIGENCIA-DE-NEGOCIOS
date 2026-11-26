@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily">
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources><DataSource Name="DS_OlistDW"><DataSourceReference>DS_OlistDW</DataSourceReference><rd:SecurityType>None</rd:SecurityType><rd:DataSourceID>900e11f6-f7b6-43dc-8843-7ff702cba3b7</rd:DataSourceID></DataSource></DataSources>
+  <DataSets>
+    <DataSet Name="DQ_VentasAnioCategoria">
+      <Query><DataSourceName>DS_OlistDW</DataSourceName>
+        <QueryParameters><QueryParameter Name="@Anio"><Value>=Parameters!Anio.Value</Value></QueryParameter></QueryParameters>
+        <CommandText>SELECT t.anio AS Anio,
+       ISNULL(p.categoria_en, 'sin_categoria') AS Categoria,
+       COUNT(*) AS Items,
+       SUM(f.precio) AS VentasNetas,
+       SUM(CAST(f.review_score AS float)) AS ResenaSuma,
+       COUNT(f.review_score) AS ResenaN
+FROM dbo.Fact_Ventas f
+JOIN dbo.Dim_Tiempo t ON t.tiempo_key = f.tiempo_key
+JOIN dbo.Dim_Producto p ON p.producto_key = f.producto_key
+WHERE t.anio IN (@Anio)
+GROUP BY t.anio, ISNULL(p.categoria_en, 'sin_categoria')
+ORDER BY t.anio, VentasNetas DESC</CommandText></Query>
+      <Fields><Field Name="Anio"><DataField>Anio</DataField><rd:TypeName>System.Int32</rd:TypeName></Field><Field Name="Categoria"><DataField>Categoria</DataField><rd:TypeName>System.String</rd:TypeName></Field><Field Name="Items"><DataField>Items</DataField><rd:TypeName>System.Int32</rd:TypeName></Field><Field Name="VentasNetas"><DataField>VentasNetas</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field><Field Name="ResenaSuma"><DataField>ResenaSuma</DataField><rd:TypeName>System.Double</rd:TypeName></Field><Field Name="ResenaN"><DataField>ResenaN</DataField><rd:TypeName>System.Int32</rd:TypeName></Field></Fields>
+    </DataSet>
+    <DataSet Name="DQ_Anios">
+      <Query><DataSourceName>DS_OlistDW</DataSourceName><CommandText>SELECT DISTINCT t.anio AS Anio
+FROM dbo.Fact_Ventas f JOIN dbo.Dim_Tiempo t ON t.tiempo_key = f.tiempo_key
+ORDER BY t.anio</CommandText></Query>
+      <Fields><Field Name="Anio"><DataField>Anio</DataField><rd:TypeName>System.Int32</rd:TypeName></Field></Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections><ReportSection>
+    <Body><ReportItems><Textbox Name="Titulo"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>REPORTE DE VENTAS POR AÑO Y CATEGORÍA</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>16pt</FontSize><Color>#1F3A5F</Color><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns>
+  <Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+  <Top>0.2cm</Top><Left>2.6cm</Left><Height>1cm</Height><Width>24.5cm</Width><rd:DefaultName>Titulo</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><Border><Style>None</Style></Border></Style></Textbox><Textbox Name="Subtitulo"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>="Olist · Brasil · Fuente: OlistDW · Años: " &amp; Join(Parameters!Anio.Label, ", ") &amp; " · Ventas netas = precio de los productos, sin flete"</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><Color>#5B6675</Color></Style></TextRun></TextRuns>
+  <Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+  <Top>1.2cm</Top><Left>2.6cm</Left><Height>0.8cm</Height><Width>24.5cm</Width><rd:DefaultName>Subtitulo</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><Border><Style>None</Style></Border></Style></Textbox><Tablix Name="TablaVentas">
+<TablixBody><TablixColumns><TablixColumn><Width>2.2cm</Width></TablixColumn><TablixColumn><Width>7.3cm</Width></TablixColumn><TablixColumn><Width>3.2cm</Width></TablixColumn><TablixColumn><Width>4.4cm</Width></TablixColumn><TablixColumn><Width>3.8cm</Width></TablixColumn><TablixColumn><Width>3.6cm</Width></TablixColumn></TablixColumns>
+<TablixRows><TablixRow><Height>0.75cm</Height><TablixCells><TablixCell><CellContents><Textbox Name="H0"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Año</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>White</Color><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns>
+  <Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>H0</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#1F3A5F</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="H1"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Categoría</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>White</Color><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns>
+  <Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>H1</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#1F3A5F</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="H2"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Ítems vendidos</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>White</Color><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>H2</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#1F3A5F</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="H3"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Ventas netas</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>White</Color><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>H3</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#1F3A5F</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="H4"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Precio medio</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>White</Color><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>H4</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#1F3A5F</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="H5"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Reseña media</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>White</Color><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>H5</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#1F3A5F</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell></TablixCells></TablixRow><TablixRow><Height>0.6cm</Height><TablixCells><TablixCell><CellContents><Textbox Name="dAnio"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><HideDuplicates>Anio</HideDuplicates>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Anio.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>#1F2A37</Color><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns>
+  <Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>dAnio</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>=IIF(RowNumber("Anio") Mod 2 = 0, "#F4F6F8", "White")</BackgroundColor><Border><Style>None</Style></Border><BottomBorder><Color>#E3E7EC</Color><Style>Solid</Style><Width>1pt</Width></BottomBorder></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="dCategoria"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Categoria.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>#1F2A37</Color></Style></TextRun></TextRuns>
+  <Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>dCategoria</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>=IIF(RowNumber("Anio") Mod 2 = 0, "#F4F6F8", "White")</BackgroundColor><Border><Style>None</Style></Border><BottomBorder><Color>#E3E7EC</Color><Style>Solid</Style><Width>1pt</Width></BottomBorder></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="dItems"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Items.Value)</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>#1F2A37</Color><Format>#,0</Format></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>dItems</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>=IIF(RowNumber("Anio") Mod 2 = 0, "#F4F6F8", "White")</BackgroundColor><Border><Style>None</Style></Border><BottomBorder><Color>#E3E7EC</Color><Style>Solid</Style><Width>1pt</Width></BottomBorder></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="dVentas"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!VentasNetas.Value)</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>#1F2A37</Color><Format>"R$ "#,0.00</Format></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>dVentas</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>=IIF(RowNumber("Anio") Mod 2 = 0, "#F4F6F8", "White")</BackgroundColor><Border><Style>None</Style></Border><BottomBorder><Color>#E3E7EC</Color><Style>Solid</Style><Width>1pt</Width></BottomBorder></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="dPrecio"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIF(Sum(Fields!Items.Value)=0, Nothing, Sum(Fields!VentasNetas.Value)/Sum(Fields!Items.Value))</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>#1F2A37</Color><Format>"R$ "#,0.00</Format></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>dPrecio</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>=IIF(RowNumber("Anio") Mod 2 = 0, "#F4F6F8", "White")</BackgroundColor><Border><Style>None</Style></Border><BottomBorder><Color>#E3E7EC</Color><Style>Solid</Style><Width>1pt</Width></BottomBorder></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="dResena"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIF(Sum(Fields!ResenaN.Value)=0, Nothing, Sum(Fields!ResenaSuma.Value)/Sum(Fields!ResenaN.Value))</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>#1F2A37</Color><Format>0.00</Format></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>dResena</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>=IIF(RowNumber("Anio") Mod 2 = 0, "#F4F6F8", "White")</BackgroundColor><Border><Style>None</Style></Border><BottomBorder><Color>#E3E7EC</Color><Style>Solid</Style><Width>1pt</Width></BottomBorder></Style></Textbox></CellContents></TablixCell></TablixCells></TablixRow><TablixRow><Height>0.65cm</Height><TablixCells><TablixCell><CellContents><Textbox Name="sAnio"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value></Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>#1F2A37</Color></Style></TextRun></TextRuns>
+  <Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>sAnio</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#E6EEF6</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="sLabel"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>="Total " &amp; Fields!Anio.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>#1F2A37</Color><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns>
+  <Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>sLabel</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#E6EEF6</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="sItems"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Items.Value)</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>#1F2A37</Color><FontWeight>Bold</FontWeight><Format>#,0</Format></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>sItems</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#E6EEF6</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="sVentas"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!VentasNetas.Value)</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>#1F2A37</Color><FontWeight>Bold</FontWeight><Format>"R$ "#,0.00</Format></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>sVentas</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#E6EEF6</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="sPrecio"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIF(Sum(Fields!Items.Value)=0, Nothing, Sum(Fields!VentasNetas.Value)/Sum(Fields!Items.Value))</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>#1F2A37</Color><FontWeight>Bold</FontWeight><Format>"R$ "#,0.00</Format></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>sPrecio</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#E6EEF6</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="sResena"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIF(Sum(Fields!ResenaN.Value)=0, Nothing, Sum(Fields!ResenaSuma.Value)/Sum(Fields!ResenaN.Value))</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>#1F2A37</Color><FontWeight>Bold</FontWeight><Format>0.00</Format></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>sResena</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#E6EEF6</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell></TablixCells></TablixRow><TablixRow><Height>0.75cm</Height><TablixCells><TablixCell><CellContents><Textbox Name="tAnio"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value></Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>#1F2A37</Color></Style></TextRun></TextRuns>
+  <Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>tAnio</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#1F3A5F</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="tLabel"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Total general</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>White</Color><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns>
+  <Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>tLabel</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#1F3A5F</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="tItems"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Items.Value)</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>White</Color><FontWeight>Bold</FontWeight><Format>#,0</Format></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>tItems</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#1F3A5F</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="tVentas"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!VentasNetas.Value)</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>White</Color><FontWeight>Bold</FontWeight><Format>"R$ "#,0.00</Format></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>tVentas</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#1F3A5F</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="tPrecio"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIF(Sum(Fields!Items.Value)=0, Nothing, Sum(Fields!VentasNetas.Value)/Sum(Fields!Items.Value))</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>White</Color><FontWeight>Bold</FontWeight><Format>"R$ "#,0.00</Format></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>tPrecio</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#1F3A5F</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="tResena"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIF(Sum(Fields!ResenaN.Value)=0, Nothing, Sum(Fields!ResenaSuma.Value)/Sum(Fields!ResenaN.Value))</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>White</Color><FontWeight>Bold</FontWeight><Format>0.00</Format></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <rd:DefaultName>tResena</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><BackgroundColor>#1F3A5F</BackgroundColor><Border><Style>None</Style></Border></Style></Textbox></CellContents></TablixCell></TablixCells></TablixRow></TablixRows></TablixBody>
+<TablixColumnHierarchy><TablixMembers><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /></TablixMembers></TablixColumnHierarchy>
+<TablixRowHierarchy><TablixMembers>
+  <TablixMember><KeepWithGroup>After</KeepWithGroup><RepeatOnNewPage>true</RepeatOnNewPage></TablixMember>
+  <TablixMember>
+    <Group Name="Anio"><GroupExpressions><GroupExpression>=Fields!Anio.Value</GroupExpression></GroupExpressions></Group>
+    <SortExpressions><SortExpression><Value>=Fields!Anio.Value</Value></SortExpression></SortExpressions>
+    <TablixMembers>
+      <TablixMember>
+        <Group Name="Categoria"><GroupExpressions><GroupExpression>=Fields!Categoria.Value</GroupExpression></GroupExpressions></Group>
+        <SortExpressions><SortExpression><Value>=Sum(Fields!VentasNetas.Value)</Value><Direction>Descending</Direction></SortExpression></SortExpressions>
+      </TablixMember>
+      <TablixMember><KeepWithGroup>Before</KeepWithGroup></TablixMember>
+    </TablixMembers>
+  </TablixMember>
+  <TablixMember><KeepWithGroup>Before</KeepWithGroup></TablixMember>
+</TablixMembers></TablixRowHierarchy>
+<DataSetName>DQ_VentasAnioCategoria</DataSetName>
+<Top>2.4cm</Top><Left>2.6cm</Left><Height>2.75cm</Height><Width>24.5cm</Width><ZIndex>2</ZIndex>
+<Style><Border><Style>None</Style></Border></Style>
+</Tablix></ReportItems><Height>5.6cm</Height><Style /></Body>
+    <Width>27.7cm</Width>
+    <Page>
+      <PageFooter><Height>0.8cm</Height><PrintOnFirstPage>true</PrintOnFirstPage><PrintOnLastPage>true</PrintOnLastPage>
+        <ReportItems><Textbox Name="PieFecha"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>="Generado el " &amp; Format(Globals!ExecutionTime, "dd/MM/yyyy HH:mm")</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>8pt</FontSize><Color>#5B6675</Color></Style></TextRun></TextRuns>
+  <Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+  <Top>0.1cm</Top><Left>1cm</Left><Height>0.6cm</Height><Width>12cm</Width><rd:DefaultName>PieFecha</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><Border><Style>None</Style></Border></Style></Textbox><Textbox Name="PiePagina"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+  <Paragraphs><Paragraph><TextRuns><TextRun><Value>="Página " &amp; Globals!PageNumber &amp; " de " &amp; Globals!TotalPages</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>8pt</FontSize><Color>#5B6675</Color></Style></TextRun></TextRuns>
+  <Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+  <Top>0.1cm</Top><Left>15.7cm</Left><Height>0.6cm</Height><Width>12cm</Width><rd:DefaultName>PiePagina</rd:DefaultName><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom><VerticalAlign>Middle</VerticalAlign><Border><Style>None</Style></Border></Style></Textbox></ReportItems><Style><Border><Style>None</Style></Border></Style></PageFooter>
+      <PageHeight>21cm</PageHeight><PageWidth>29.7cm</PageWidth>
+      <LeftMargin>1cm</LeftMargin><RightMargin>1cm</RightMargin><TopMargin>1cm</TopMargin><BottomMargin>1cm</BottomMargin>
+      <ColumnSpacing>0.13cm</ColumnSpacing><Style />
+    </Page>
+  </ReportSection></ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="Anio"><DataType>Integer</DataType><Prompt>Año</Prompt><MultiValue>true</MultiValue>
+      <DefaultValue><DataSetReference><DataSetName>DQ_Anios</DataSetName><ValueField>Anio</ValueField></DataSetReference></DefaultValue>
+      <ValidValues><DataSetReference><DataSetName>DQ_Anios</DataSetName><ValueField>Anio</ValueField><LabelField>Anio</LabelField></DataSetReference></ValidValues>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout><GridLayoutDefinition><NumberOfColumns>4</NumberOfColumns><NumberOfRows>1</NumberOfRows>
+    <CellDefinitions><CellDefinition><ColumnIndex>0</ColumnIndex><RowIndex>0</RowIndex><ParameterName>Anio</ParameterName></CellDefinition></CellDefinitions>
+  </GridLayoutDefinition></ReportParametersLayout>
+  <Language>es-PE</Language>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+  <rd:ReportID>4792446d-f14b-4648-a3e1-f4566824ff22</rd:ReportID>
+</Report>
