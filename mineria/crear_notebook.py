@@ -12,13 +12,13 @@ py = lambda s: C.append(nbf.v4.new_code_cell(s.strip()))
 md("""
 # Minería de datos sobre Olist
 
-Este notebook aplica las tres técnicas del curso sobre los datos del proyecto:
+Este notebook aplica tres técnicas de minería de datos sobre los datos del proyecto:
 
-| Semana | Técnica | Pregunta de negocio |
-|---|---|---|
-| 10 | **Clasificación** (árbol de decisión y Random Forest) | ¿Qué pedidos van a terminar con una mala reseña (1–2 estrellas)? |
-| 11 | **Segmentación** (K-means con RFM) | ¿Qué tipos de clientes tiene Olist según cómo compran? |
-| 12 | **Asociación** (Apriori) | ¿Qué se compra junto? ¿Qué condiciones van juntas con una mala reseña? |
+| Técnica | Pregunta de negocio |
+|---|---|
+| **Clasificación** (árbol de decisión y Random Forest) | ¿Qué pedidos van a terminar con una mala reseña (1–2 estrellas)? |
+| **Segmentación** (K-means con RFM) | ¿Qué tipos de clientes tiene Olist según cómo compran? |
+| **Asociación** (Apriori) | ¿Qué se compra junto? ¿Qué condiciones van juntas con una mala reseña? |
 
 Flujo: `OlistDB (SQL Server) → Python (pandas + scikit-learn + mlxtend) → tablas Mineria_* en OlistDW → Power BI (página Minería)`.
 """)
@@ -56,7 +56,7 @@ print("Conectado a", cfg["server"])
 ''')
 
 md("""
-## 1. Clasificación (semana 10): ¿el pedido terminará con mala reseña?
+## 1. Clasificación: ¿el pedido terminará con mala reseña?
 
 **Idea:** cada pedido entregado ya tiene su reseña. Le damos al modelo las características del pedido
 (cuánto tardó, si llegó tarde, flete, precio, cuotas, etc.) y la respuesta real (¿fue mala reseña?).
@@ -182,7 +182,7 @@ resumen_riesgo
 ''')
 
 md("""
-## 2. Segmentación (semana 11): K-means con RFM
+## 2. Segmentación: K-means con RFM
 
 Para cada cliente (`customer_unique_id`) calculamos:
 - **R — Recencia:** días desde su última compra hasta el final del histórico.
@@ -253,7 +253,7 @@ plt.tight_layout(); plt.savefig(GRAF / "seg_segmentos.png"); plt.show()
 ''')
 
 md("""
-## 3. Asociación (semana 12): Apriori
+## 3. Asociación: Apriori
 
 ### 3.1 Canasta de mercado por categorías
 """)
